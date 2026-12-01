@@ -125,6 +125,10 @@ def main():
     ws_zs = wb.create_sheet("Zone_Season_Heatmap")
     ws_imp = wb.create_sheet("Impact_Calculator")
     ws_ins = wb.create_sheet("Insights")
+    ws_wbr = wb.create_sheet("WBR_View")
+    ws_exc = wb.create_sheet("Exceptions")
+    ws_pil = wb.create_sheet("Pilot_Scorecard")
+    ws_lane = wb.create_sheet("Lane_Scorecard")
     ws_chk = wb.create_sheet("Checks")
     ws_notes = wb.create_sheet("Data_Notes")
 
@@ -389,12 +393,12 @@ def main():
 
     # Row 14: R1 Top 5 zones (Analysis rows 6-10) vs network avg (Analysis E22)
     ws_imp.cell(14, 1, "R1")
-    ws_imp.cell(14, 2, "Top 5 Zones (ER, NR, NCR, ECR, NER) vs 71.89% network avg (Zone x Monsoon pending ir_train.csv)")
+    ws_imp.cell(14, 2, "All-season Top 5 Zones (ER, NR, NCR, ECR, NER) vs 71.89% avg (Monsoon-specific pending ir_train.csv)")
     ws_imp.cell(14, 3, "=SUM(Zone_Season_Heatmap!G6:G10)").number_format = "#,##0"
     ws_imp.cell(14, 4, "=Rail_Active_Gap").number_format = "0%"
     ws_imp.cell(14, 5, "=C14*D14").number_format = "#,##0"
     ws_imp.cell(14, 6, "=E14/Analysis!$D$22").number_format = "0.00%"
-    # Sum of (excess_j * implied avg delay per delayed journey = Analysis F / (D/C))
+    # Approximate delay-minutes avoided using avg_delay / delay_rate (non-delayed journeys carry 0-14 min)
     ws_imp.cell(14, 7, "=D14*SUMPRODUCT(Zone_Season_Heatmap!G6:G10,Analysis!F6:F10/Analysis!E6:E10)").number_format = "#,##0"
     ws_imp.cell(14, 8, "4 wks / 1 full season")
 
@@ -424,11 +428,12 @@ def main():
             ws_imp.cell(r, c_i).border = BORDER_BOX
             if r == 15 and c_i == 7:
                 ws_imp.cell(r, c_i).fill = FILL_WARN
+    ws_imp.cell(18, 1, "Note: R1, R2, and R3 overlap across journeys and MUST NOT be added together. R1 delay-minutes are approximate (per-zone delayed-only mean requires ir_train.csv).").font = F_SUB
     ws_imp.freeze_panes = "A4"
 
     # ---------------- 2. Executive_Dashboard ----------------
-    style_banner(ws_dash, 10, "71.89% Simulated Delay Rate Concentrated in ER/NR/NCR, Monsoon (92.8%), and Single-Track Diesel (87.3%)",
-                 "Executive Dashboard on 1.5M simulated journeys (Jan 2018 - Dec 2024). Simulated methodology showcase, not official Indian Railways data.")
+    style_banner(ws_dash, 10, "On-Time Network: Reliability and Delay Root-Cause Analytics on 1.5M Simulated Rail Journeys",
+                 "Decision this supports: Which zones, seasons and routes to fix first to protect the on-time promise. (Simulated data; 71.89% delay rate).")
     kpis = [
         ("TOTAL JOURNEYS", "=Analysis!C22", "#,##0"),
         ("DELAYED JOURNEYS", "=Analysis!D22", "#,##0"),
@@ -497,6 +502,100 @@ def main():
             else:
                 cell.font = F_BOLD if c_i in (1, 4) else F_BODY
     ws_ins.freeze_panes = "A5"
+
+    # ---------------- 6b. WBR_View ----------------
+    style_banner(ws_wbr, 7, "WBR_View — Weekly / Seasonal Business Review (Input vs Output Metrics)",
+                 "Weekly departure_date series requires ir_train.csv; below tracks seasonal/network baselines and controllable operational inputs.")
+    for c_i, h in enumerate(["Type", "Metric Name", "Baseline (Formula)", "Green", "Amber", "Red", "Owner"], 1):
+        c = ws_wbr.cell(4, c_i, h); c.font = F_HDR; c.fill = FILL_HDR
+    wbr_rows = [
+        ("Output", "Network Delay Rate %", "=Analysis!E22", "<= 68.0%", "68.1% - 75.0%", "> 75.0%", "Operations Manager", "0.00%"),
+        ("Output", "Promise Reliability % (100 - Delay Rate)", "=1-Analysis!E22", ">= 32.0%", "25.0% - 31.9%", "< 25.0%", "Operations Manager", "0.00%"),
+        ("Output", "Avg Delay Minutes (Cost Proxy)", "=Data_KPIs!E2", "<= 90.0", "90.1 - 105.0", "> 105.0", "Operations Manager", "0.00"),
+        ("Output", "Severe Delay Share (>120m) %", "=Data_KPIs!H2/100", "<= 35.0%", "35.1% - 45.0%", "> 45.0%", "Senior Management", "0.00%"),
+        ("Input", "Monsoon Pre-Positioning Readiness % (To-Be)", "=0", ">= 95.0%", "85.0% - 94.9%", "< 85.0%", "Zone Managers & Maintenance", "0.0%"),
+        ("Input", "Rake Turnaround On-Time Dispatch % (To-Be)", "=0", ">= 85.0%", "75.0% - 84.9%", "< 75.0%", "Scheduling & Rake Team", "0.0%"),
+        ("Input", "Wilson Top-20 Inspections Completed % (To-Be)", "=0", ">= 90.0%", "70.0% - 89.9%", "< 70.0%", "ER / NR / NCR Field Ops", "0.0%"),
+    ]
+    for idx, (mt, mn, form, g, a, rd, own, nfmt) in enumerate(wbr_rows):
+        r = 5 + idx
+        ws_wbr.cell(r, 1, mt).font = F_BOLD; ws_wbr.cell(r, 2, mn).font = F_BODY
+        c_v = ws_wbr.cell(r, 3, form); c_v.font = F_BOLD; c_v.number_format = nfmt
+        ws_wbr.cell(r, 4, g); ws_wbr.cell(r, 5, a); ws_wbr.cell(r, 6, rd); ws_wbr.cell(r, 7, own)
+        for c_i in range(1, 8): ws_wbr.cell(r, c_i).border = BORDER_BOX
+    ws_wbr.freeze_panes = "A5"
+
+    # ---------------- 6c. Exceptions ----------------
+    style_banner(ws_exc, 7, "Exceptions — Lanes & Trains Above 80% Delay Threshold",
+                 "Flags high-volume zones (>80% delay rate) and Wilson-ranked trains requiring operational review.")
+    for c_i, h in enumerate(["Item", "Category", "Journeys", "Delay Rate %", "Reliability %", "Status", "Owner & Action"], 1):
+        c = ws_exc.cell(4, c_i, h); c.font = F_HDR; c.fill = FILL_HDR
+    for idx in range(5):
+        r = 5 + idx
+        ar = 6 + idx
+        ws_exc.cell(r, 1, f"=Analysis!A{ar}").font = F_BOLD
+        ws_exc.cell(r, 2, "Zone Lane")
+        ws_exc.cell(r, 3, f"=Analysis!C{ar}").number_format = "#,##0"
+        ws_exc.cell(r, 4, f"=Analysis!E{ar}").number_format = "0.00%"
+        ws_exc.cell(r, 5, f"=1-D{r}").number_format = "0.00%"
+        ws_exc.cell(r, 6, f'=IF(D{r}>0.80,"EXCEPTION (>80%)","WATCH (>75%)")')
+        ws_exc.cell(r, 7, "Zone Mgr: Pre-Monsoon & congestion audit")
+        for c_i in range(1, 8): ws_exc.cell(r, c_i).border = BORDER_BOX
+    # Add Train 11821 #1 Wilson LB
+    ws_exc.cell(10, 1, "=Data_Top_Trains!A2&\" (\"&Data_Top_Trains!C2&\")\"").font = F_BOLD
+    ws_exc.cell(10, 2, "Train x Zone (Wilson #1)")
+    ws_exc.cell(10, 3, "=Data_Top_Trains!D2").number_format = "#,##0"
+    ws_exc.cell(10, 4, "=Data_Top_Trains!F2/100").number_format = "0.00%"
+    ws_exc.cell(10, 5, "=1-D10").number_format = "0.00%"
+    ws_exc.cell(10, 6, "EXCEPTION (Wilson LB 91.62%)")
+    ws_exc.cell(10, 7, "ER Field Ops: Priority physical rake/route inspection")
+    for c_i in range(1, 8): ws_exc.cell(10, c_i).border = BORDER_BOX
+    ws_exc.freeze_panes = "A5"
+
+    # ---------------- 6d. Pilot_Scorecard ----------------
+    style_banner(ws_pil, 8, "Pilot_Scorecard — Top-5 Zone Pre-Monsoon Pilot",
+                 "Pilot columns are blank ('to be filled during the pilot'). Decision updates automatically once pilot results are entered.")
+    for c_i, h in enumerate(["Metric", "Baseline (Top-5 Zones)", "Target (Base 50% Gap)", "Pilot Control (to be filled)", "Pilot Treatment (to be filled)", "Stop Rule", "RAG Status", "Decision"], 1):
+        c = ws_pil.cell(4, c_i, h); c.font = F_HDR; c.fill = FILL_HDR; c.alignment = Alignment(wrap_text=True, horizontal="center")
+    pil_rows = [
+        ("Top-5 Zone Delay Rate %", "=SUM(Analysis!D6:D10)/SUM(Analysis!C6:C10)", 0.786, "Abort if downstream turnaround clashes rise", "0.00%"),
+        ("Promise Reliability % (100 - Delay)", "=1-B5", 0.214, "4-wk signal; 1-season YoY confirm", "0.00%"),
+        ("Network Severe Delay Share %", "=Data_KPIs!H2/100", 0.350, "Monitor severe tail >120 min", "0.00%"),
+    ]
+    for idx, (m, bf, tf, sr, fmt) in enumerate(pil_rows):
+        r = 5 + idx
+        ws_pil.cell(r, 1, m).font = F_BOLD
+        cb = ws_pil.cell(r, 2, bf); cb.number_format = fmt
+        ct = ws_pil.cell(r, 3, tf); ct.number_format = fmt
+        ws_pil.cell(r, 4).fill = FILL_INPUT; ws_pil.cell(r, 4).number_format = fmt
+        ws_pil.cell(r, 5).fill = FILL_INPUT; ws_pil.cell(r, 5).number_format = fmt
+        ws_pil.cell(r, 6, sr)
+        if idx == 1:
+            ws_pil.cell(r, 7, f'=IF(ISBLANK(E{r}),"PENDING",IF(E{r}>=C{r},"GREEN",IF(E{r}>=B{r},"AMBER","RED")))')
+            ws_pil.cell(r, 8, f'=IF(ISBLANK(E{r}),"PENDING PILOT",IF(E{r}>=C{r},"SCALE",IF(E{r}>=B{r},"ITERATE","STOP")))')
+        else:
+            ws_pil.cell(r, 7, f'=IF(ISBLANK(E{r}),"PENDING",IF(E{r}<=C{r},"GREEN",IF(E{r}<=B{r},"AMBER","RED")))')
+            ws_pil.cell(r, 8, f'=IF(ISBLANK(E{r}),"PENDING PILOT",IF(E{r}<=C{r},"SCALE",IF(E{r}<=B{r},"ITERATE","STOP")))')
+        for c_i in range(1, 9): ws_pil.cell(r, c_i).border = BORDER_BOX
+    ws_pil.freeze_panes = "A5"
+
+    # ---------------- 6e. Lane_Scorecard ----------------
+    style_banner(ws_lane, 7, "Lane_Scorecard — 16-Zone Promise Reliability & Cost-to-Serve Proxy",
+                 "Promise = on-time (delay <= 14 min); Delay minutes = cost-to-serve proxy (no cost/passenger fields).")
+    for c_i, h in enumerate(["Zone Lane", "Journeys", "Delay Rate %", "Promise Reliability %", "Avg Delay (min, Cost Proxy)", "Rank", "Small-Sample Flag"], 1):
+        c = ws_lane.cell(4, c_i, h); c.font = F_HDR; c.fill = FILL_HDR
+    for idx in range(16):
+        r = 5 + idx
+        ar = 6 + idx
+        ws_lane.cell(r, 1, f"=Analysis!A{ar}").font = F_BOLD
+        ws_lane.cell(r, 2, f"=Analysis!C{ar}").number_format = "#,##0"
+        ws_lane.cell(r, 3, f"=Analysis!E{ar}").number_format = "0.00%"
+        ws_lane.cell(r, 4, f"=1-C{r}").number_format = "0.00%"
+        ws_lane.cell(r, 5, f"=Analysis!F{ar}").number_format = "0.00"
+        ws_lane.cell(r, 6, f"=Analysis!G{ar}").number_format = "0"
+        ws_lane.cell(r, 7, f'=IF(B{r}<1000,"SMALL SAMPLE (<1k)","OK (>=93k)")')
+        for c_i in range(1, 8): ws_lane.cell(r, c_i).border = BORDER_BOX
+    ws_lane.freeze_panes = "A5"
 
     # ---------------- 7. Checks ----------------
     style_banner(ws_chk, 5, "Checks — Automated Formula Reconciliation",

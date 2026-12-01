@@ -1,8 +1,11 @@
 # 08. Recommendation Impact and Timeline Plan
 
-> **Truth notice:** All impact numbers below are **estimates based on stated assumptions**, computed by [`Python/03_build_railway_impact_data.py`](../Python/03_build_railway_impact_data.py) from the verified tables in `Data/` (`1,500,000` simulated journeys, `1,078,329` delayed). Because no cost, revenue, or passenger counts exist, impacts are expressed strictly in **delayed journeys** and **delay-minutes avoided**.
+> **Truth notice:** All impact numbers below are **projected, estimates based on stated assumptions**, computed by [`Python/03_build_railway_impact_data.py`](../Python/03_build_railway_impact_data.py) from the verified tables in `Data/` (`1,500,000` simulated journeys, `1,078,329` delayed). Because no cost, revenue, or passenger counts exist, `delay_minutes` serves as the cost-to-serve proxy and impacts are expressed strictly in **delayed journeys** and **delay-minutes avoided**. **Estimates overlap across journeys and must not be added together.**
 >
-> **Pending `ir_train.csv` note:** `Zone x Season` cross-tabulation (`zone_season_analysis.csv`) and per-infrastructure average delay minutes are not printed in the saved notebook outputs. Therefore, `R1` uses the verified all-season top-5 zone baseline (`ER`, `NR`, `NCR`, `ECR`, `NER`) while the Monsoon-specific top-5 calculation is documented and scripted in `Python/02_export_zone_season_when_csv_ready.py` for when `ir_train.csv` is supplied.
+> **Pending `ir_train.csv` & Cause / Formula notes:**
+> - **Monsoon-specific estimate pending `ir_train.csv`:** `Zone x Season` (`zone_season_analysis.csv`) is not in the saved notebook outputs, so `R1` uses the verified all-season top-5 zone baseline (`ER`, `NR`, `NCR`, `ECR`, `NER`).
+> - **R1 delay-minutes are approximate:** `zone_analysis.csv` reports all-journey `avg_delay_minutes`, and notebook cell 15 shows non-delayed journeys carry `0–14` minutes (not zero). Thus `avg_delay_minutes / delay_rate` is an approximate per-delayed-journey multiplier until `ir_train.csv` supplies exact per-zone delayed-only means.
+> - **R3 causes are mutually exclusive:** Each delayed journey in `primary_delay_cause` has **one recorded cause** (`14` causes sum to `1,078,329 = 100.00%`), and `late_incoming_rake` (the binary `0/1` flag) is a separate column from `primary_delay_cause = 'Late Incoming Rake'`. `delay_cause_analysis.csv` (`WHERE is_delayed = 1`) already reports exact delayed-only mean minutes (`134.70` and `144.95`).
 
 ---
 

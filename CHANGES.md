@@ -1,39 +1,52 @@
 # Changes Log — Business Analyst Upgrade (`Railway-Operations-Analytics`)
 
-## 1. What Was Changed
-
-### Phase 0 Accuracy Fixes
-- **`README.md`:** Fixed repository structure tree to list both `Documentation/IR_Project_Report.docx` and `Documentation/IR_Project_Report.pdf`, plus all newly added `Data/`, `SQL/`, `Excel/`, `PowerBI/`, and `docs/` artifacts. Removed emojis from headings and highlighted the synthetic-data caveat (`71.89%` delay rate is simulated, not real Indian Railways performance).
-
-### Business Analyst Upgrade (Sections 4, 5, 7C)
-- **`Data/` (extracted by `Python/01_extract_notebook_tables.py`):** Saved the `10` verified aggregated CSV tables already printed in `Python/Indian_Railway_Delay_Analysis.ipynb` (`kpi_summary.csv`, `zone_analysis.csv`, `season_analysis.csv`, `train_type_analysis.csv`, `time_analysis.csv`, `delay_cause_analysis.csv`, `infra_analysis.csv`, `distance_analysis.csv`, `top_worst_trains.csv`, `correlation_analysis.csv`), all summing cleanly to `1,500,000` journeys and `1,078,329` delayed journeys. Also generated `recommendations_impact_summary.csv` and `wbr_metrics_baseline.csv` via `Python/03_build_railway_impact_data.py`.
-- **`SQL/railway_delay_analysis.sql`:** Extracted the `8` DuckDB SQL queries verbatim from Notebook Section 11 with a one-line business question comment above each query.
-- **`Excel/Railway_Delay_Workbook.xlsx` (built by `Python/04_build_railway_excel.py`):** Built strictly from the aggregated CSVs in `Data/` (since `1.5M` rows exceeds Excel's `1,048,576`-row limit). Includes `README_Guide`, `Executive_Dashboard` (5 KPI cards + 4 charts), `Analysis`, **`Zone_Season_Heatmap`** (all-season priority matrix with conditional formatting + `Zone x Season` grid template pending `ir_train.csv`), `Impact_Calculator` (delayed journeys & delay-minutes avoided), `Insights`, `Checks` (12 formula tests, all `PASS`), and `Data_Notes`.
-- **`Python/02_export_zone_season_when_csv_ready.py`:** Added ready-to-run script to export `Data/zone_season_analysis.csv` and `Data/infra_avg_delay_supplement.csv` as soon as `ir_train.csv` is supplied.
-- **`Python/verify_numbers.py`:** Added automated verification script checking 27 headline figures against `Data/*.csv` (`27/27 PASS`).
-- **`docs/`:** Created full BA documentation suite (`00_executive_narrative.md`, `01`–`05`, `08_recommendation_impact_plan.md`, `09_metrics_and_wbr_view.md`, `10_assumptions_and_decision_log.md`, `statistical_appendix.md`, `interview_kit.md`).
-- **`PowerBI/`:** Created `DATA_MODEL_AND_DAX.md`, `PAGE_SPEC.md` (including `Monsoon Readiness Heatmap`, `Recommendations and Impact`, and `WBR View`), and `BUILD_CHECKLIST.md`.
-- **`README.md`:** Rebuilt with Table of Contents, 5-line Executive Summary, Mermaid Business Problem Tree, Top 6 findings in `Insight / So what / Action / Confidence` format, Impact & Timeline table, existing `Images/dashboard_page1.png`, and honest limitations.
+## 1. GitHub About & Topics (Paste in Repo Settings)
+- **About:** `On-Time Network: reliability, delay root-cause, and Wilson confidence ranking analytics across 1.5M simulated rail journeys using Python, DuckDB SQL, Excel, and Power BI.`
+- **Topics:** `business-analytics`, `operations-analytics`, `duckdb`, `sql-pipeline`, `excel-dashboard`
+- **Kaggle source link placeholder:** *(No Kaggle dataset URL was in the original repo; paste the exact Kaggle URL here if you want to link it publicly: `https://www.kaggle.com/datasets/<placeholder>`)*
 
 ---
 
-## 2. Number Mismatches / Verification Notes
-- **Correlation rounding in Notebook Section 14 vs Section 12:** Notebook Section 12 (`correlation_analysis`, cell 48) printed `season_severity_score = +0.378927`, `route_historical_ontime_pct = -0.373800`, and `zone_congestion_index = +0.227412` (accurately summarized as `~±0.38` in `IR_Project_Report.docx`). Notebook Section 14 markdown text (cell 51) rounded/cited `±0.40`, `+0.26`, and `late_incoming_rake (+0.25)` (note: `late_incoming_rake` is not in the Section 12 12-feature table). Left the notebook untouched per truth rules and used the exact Section 12 printed figures in `README.md` and `docs/statistical_appendix.md`.
-- **All 27 headline KPIs and table sums reconcile (`27/27 PASS`).**
+## 2. Corrections & Verification Table
+
+| Item | File | Old Text / Value | New Text / Value | Why |
+|---|---|---|---|---|
+| **Monsoon claim (`R1`)** | `README.md`, `00`, `08`, `Excel` `Impact_Calculator` | All-season Top-5 estimate | Explicitly labelled **"Monsoon-specific estimate pending `ir_train.csv`"** | `zone_season_analysis.csv` cannot be computed without `ir_train.csv` |
+| **Overlapping causes (`R3`)** | `README.md`, `08`, `interview_kit.md` | `22.41%` Congestion + `15.04%` Late Rake | Verified from Notebook cell 11 & 40: `primary_delay_cause` has **1 recorded cause per delayed journey** (`14` causes = `1,078,329` = `100%`), and `late_incoming_rake` (`0/1` flag) is a separate column | Prevents false overlap claim |
+| **Delay-minutes formula (`R1` vs `R3`)** | `08`, `Excel` `Impact_Calculator` | `R1` delay-minutes | Labelled **"approximate"** (`avg_delay / delay_rate`; non-delayed runs carry `0–14` min); `R3` uses exact delayed-only means (`134.70` & `144.95`) | Notebook cell 15 shows `Max delay when is_delayed=0: 14` |
+| **Non-additive estimates** | `README.md`, `00`, `08`, `Excel` | Individual R1–R3 | Added `"estimates overlap and must not be added together"` | R1, R2, R3 overlap across journeys |
+| **Top-5 zone list** | `Data/zone_analysis.csv`, `08` | `ER, NR, NCR, ECR, NER` | **Checked, no change** (`89.32%, 87.56%, 84.95%, 84.77%, 79.84%`) | Confirmed against Notebook cell 32 |
+| **Public wording & title** | `README.md`, `00`, `interview_kit.md`, Notebook, Excel | Contained company-specific framing & LP labels | Renamed to `"On-Time Network: Reliability and Delay Root-Cause Analytics on 1.5M Simulated Rail Journeys"` + `"Decision this supports: ..."` and removed company-specific labels | Public portfolio alignment |
+| **Independent verification** | `Python/verify_numbers.py` | Read `Data/*.csv` | Reads directly from `Python/Indian_Railway_Delay_Analysis.ipynb` saved cell outputs; prints `[SKIP]` for missing `ir_train.csv` | Independent source verification |
 
 ---
 
-## 3. What Could Not Be Fixed Autonomously (Needs `ir_train.csv` or Power BI Desktop)
-1. **Missing `ir_train.csv` (`337.2 MB`):**
-   - `Data/zone_season_analysis.csv` (`16 zones x 6 seasons` cross-tabulation) could not be computed without `ir_train.csv`, so the **`Zone x Season` Monsoon Readiness Heatmap** grid in `Excel/Railway_Delay_Workbook.xlsx` and the **Monsoon-specific Top-5 Zone impact calculation** (`25% / 50% / 75%` gap closure to the `92.82%` Monsoon average) are marked **`PENDING ir_train.csv`** (R1 currently uses the verified all-season Top-5 Zone figures from `zone_analysis.csv`).
-   - `Data/infra_avg_delay_supplement.csv` (per-infrastructure average delay minutes) also needs `ir_train.csv`, so R2 expresses impact in **delayed journeys avoided** (`4,432 / 8,865 / 13,297`) with delay-minutes marked `PENDING ir_train.csv`.
-2. **Power BI `.pbix` & Page Screenshots:** No `.pbix` file is committed in this repo and Power BI Desktop cannot run headlessly. Only `Images/dashboard_page1.png` exists; Pages 2–7 need to be built/exported in Desktop.
+## 3. What Was Added / Changed
+- **DuckDB SQL Pipeline (`SQL/`):** Added [`SQL/README.md`](SQL/README.md) with Mermaid ETL flow + `01_setup.sql` through `10_data_health.sql` + `99_run_all.sql` (marked `NOT EXECUTED: needs ir_train.csv`). Kept `SQL/railway_delay_analysis.sql` (8 executed DuckDB queries from notebook).
+- **Excel (`Excel/Railway_Delay_Workbook.xlsx`):** Added `WBR_View`, `Exceptions`, `Pilot_Scorecard`, and `Lane_Scorecard` (`Promise Reliability % = 100 - Delay Rate %`) alongside `README_Guide`, `Executive_Dashboard`, `Analysis`, `Zone_Season_Heatmap` (`PENDING ir_train.csv`), `Impact_Calculator`, `Insights`, `Checks` (`12/12 PASS`), and `Data_Notes`.
+- **BA Docs (`docs/`):** Added `dive_deep_log.md` (`Q8` 100%-tie bug), `pilot_data_plan.md`, and `11_metric_catalogue_and_roadmap.md` (30/60/90-day pre-Monsoon plan); updated `interview_kit.md` with 2-minute script, 3 STAR stories, 5 SQL Q&As, honest limitation, real-world analogy, and Tableau/QuickSight transferability note.
 
 ---
 
-## 4. What Saniya Must Do Manually
-1. **Supply `ir_train.csv` and populate Monsoon Zone × Season tables:**
-   - Place `ir_train.csv` in the repo root (or `Data/`) and run:
-     `python Python/02_export_zone_season_when_csv_ready.py`
-   - Then update the `Zone_Season_Heatmap` grid and Monsoon-specific top-5 impact block in `Excel/Railway_Delay_Workbook.xlsx` (and `R1` in `docs/08_recommendation_impact_plan.md` / `README.md`).
-2. **Build & Export Power BI Pages:** Follow [`PowerBI/BUILD_CHECKLIST.md`](PowerBI/BUILD_CHECKLIST.md) in Power BI Desktop to build/polish Pages 1–7 (including `Monsoon Readiness Heatmap`, `Recommendations & Impact`, and `WBR View`), fix the Page 4 sort/title item, save the `.pbix`, and export screenshots (`Images/dashboard_page2.png` through `dashboard_page7.png`).
+## 4. Five Hand-Checkable Numbers
+
+| Number | Source File | One-Line Reproduction | Value |
+|---|---|---|---:|
+| Total simulated journeys | `Indian_Railway_Delay_Analysis.ipynb` (cell 28) | `df.shape[0]` | `1,500,000` |
+| Overall delay rate % | `Indian_Railway_Delay_Analysis.ipynb` (cell 28) | `round(df['is_delayed'].mean()*100, 2)` | `71.89%` |
+| `ER` zone delay rate % | `Indian_Railway_Delay_Analysis.ipynb` (cell 32) | `SELECT ROUND(100.0*AVG(is_delayed),2) FROM journeys WHERE zone_abbr='ER';` | `89.32%` |
+| `Monsoon` delay rate % | `Indian_Railway_Delay_Analysis.ipynb` (cell 34) | `SELECT ROUND(100.0*AVG(is_delayed),2) FROM journeys WHERE season='Monsoon';` | `92.82%` |
+| `Track Congestion` share % | `Indian_Railway_Delay_Analysis.ipynb` (cell 40) | `241693 / 1078329 * 100` | `22.41%` |
+
+---
+
+## 5. Number Mismatches & What Needs `ir_train.csv`
+- **Correlation rounding in Notebook Section 14 vs Section 12:** Section 12 (`cell 48`) printed `season_severity_score = +0.378927`, `route_historical_ontime_pct = -0.373800`, `zone_congestion_index = +0.227412`, whereas Section 14 markdown (`cell 51`) rounded to `±0.40` / `+0.26`. Left notebook untouched; used exact Section 12 figures in README & appendix.
+- **Pending `ir_train.csv` (`337 MB`):** `Zone x Season` Monsoon Readiness grid (`Data/zone_season_analysis.csv`), Monsoon-specific Top-5 impact, per-infra avg delay minutes (`R2`), and weekly `departure_date` WBR series cannot run until `ir_train.csv` is placed in `Data/`.
+
+---
+
+## 6. What Saniya Must Do Manually
+1. **Supply `ir_train.csv` (`337 MB`)** into `Data/` and run `python Python/02_export_zone_season_when_csv_ready.py` (plus `SQL/01`–`10` in DuckDB) to populate `Zone_Season_Heatmap` and Monsoon-specific Top-5 estimates.
+2. **Build & Export Power BI Pages:** Follow [`PowerBI/BUILD_CHECKLIST.md`](PowerBI/BUILD_CHECKLIST.md) to build Pages 1–7 (including `Monsoon Readiness Heatmap`, `Recommendations & Impact`, and `WBR View`) and export `Images/dashboard_page2.png`–`dashboard_page7.png`.
+3. **(Optional) Re-export PDF/DOCX Report** with the new project title `"On-Time Network: Reliability and Delay Root-Cause Analytics on 1.5M Simulated Rail Journeys"`.
