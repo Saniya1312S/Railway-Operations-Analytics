@@ -1,0 +1,5 @@
+distance_band,total_journeys,delay_rate_pct,avg_delay_minutes
+Short (<300km),306394,79.44,117.01
+Long (700-1200km),382110,71.2,93.24
+Medium (300-700km),702825,69.96,94.69
+Very Long (>1200km),108671,65.46,78.76

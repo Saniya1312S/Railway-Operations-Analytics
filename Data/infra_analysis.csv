@@ -1,0 +1,7 @@
+track_doubled,is_electrified,traction_type,total_journeys,delay_rate_pct
+0,0,Diesel,79220,87.34
+0,1,Dual,15811,81.7
+0,1,Electric (25kV AC),430055,81.57
+1,0,Diesel,146391,73.14
+1,1,Dual,29314,65.4
+1,1,Electric (25kV AC),799209,64.96

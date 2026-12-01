@@ -1,0 +1,15 @@
+primary_delay_cause,journeys,pct_of_all_delays,avg_delay_minutes
+Track Congestion,241693,22.41,134.7
+Flooding / Waterlogging,208900,19.37,135.81
+Late Incoming Rake,162183,15.04,144.95
+Track Maintenance / PSR,139761,12.96,136.01
+Station Congestion,71834,6.66,133.79
+Signal Failure,40735,3.78,122.41
+Level Crossing Delay,31456,2.92,118.55
+Passenger Emergency,31352,2.91,118.76
+Freight Priority,31240,2.9,118.87
+Unscheduled Halt,31208,2.89,119.1
+Crew Availability,31088,2.88,118.8
+Loco / Engine Failure,24737,2.29,117.4
+Fog / Low Visibility,20981,1.95,134.04
+Technical Inspection,11161,1.04,117.05

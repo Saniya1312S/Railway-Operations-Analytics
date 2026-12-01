@@ -1,0 +1,8 @@
+metric_type,metric_name,baseline_value,unit,green_threshold,amber_threshold,red_threshold,owner
+Output,Network Delay Rate %,71.89,%,<= 68.0%,68.1% - 75.0%,> 75.0%,Operations Manager
+Output,Average Delay Minutes (All Journeys),97.73,min,<= 90.0,90.1 - 105.0,> 105.0,Operations Manager
+Output,Severe Delay Share (>120 min) %,41.19,%,<= 35.0%,35.1% - 45.0%,> 45.0%,Senior Management
+Output,Top-5 High-Delay Zone Avg Delay Rate %,85.28,%,<= 78.0%,78.1% - 85.0%,> 85.0%,Zone Managers (ER/NR/NCR/ECR/NER)
+Input,Monsoon Pre-Positioning Readiness Checklist %,0.0,%,>= 95.0%,85.0% - 94.9%,< 85.0%,Zone Managers & Maintenance
+Input,Rake Turnaround On-Time Dispatch %,0.0,%,>= 85.0%,75.0% - 84.9%,< 75.0%,Scheduling & Rake Team
+Input,Wilson Top-20 Priority Train Inspections Completed %,0.0,%,>= 90.0%,70.0% - 89.9%,< 70.0%,ER / NR / NCR Field Ops

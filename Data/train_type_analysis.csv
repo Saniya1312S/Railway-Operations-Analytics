@@ -1,0 +1,16 @@
+train_type,train_segment,total_journeys,delay_rate_pct,avg_delay_minutes
+Passenger Train,Regular / Suburban,119571,88.04,130.53
+DEMU/MEMU,Regular / Suburban,149910,80.49,120.95
+Mail/Express,Regular / Suburban,421047,79.37,109.9
+Superfast Express,Regular / Suburban,179697,71.82,92.32
+Intercity Express,Regular / Suburban,150155,71.35,100.56
+Garib Rath Express,Regular / Suburban,44761,68.98,89.08
+Sampark Kranti Express,Regular / Suburban,59833,66.54,86.59
+Humsafar Express,Regular / Suburban,44886,65.45,85.36
+Jan Shatabdi Express,Regular / Suburban,75120,63.31,83.05
+Duronto Express,Premium / Long-Distance,45178,61.99,74.33
+Rajdhani Express,Premium / Long-Distance,60178,56.4,61.99
+Tejas Express,Premium / Long-Distance,14839,52.34,58.28
+Shatabdi Express,Premium / Long-Distance,59930,51.48,63.67
+Gatimaan Express,Premium / Long-Distance,14899,48.56,55.26
+Vande Bharat Express,Premium / Long-Distance,59996,44.34,50.98

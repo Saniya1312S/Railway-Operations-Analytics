@@ -1,0 +1,6 @@
+time_of_day,total_journeys,delay_rate_pct,avg_delay_minutes
+Late Night,142538,74.65,100.89
+Night,145940,73.03,98.94
+Morning,467318,72.26,98.12
+Afternoon,339730,70.93,96.66
+Evening,404474,70.88,96.62
