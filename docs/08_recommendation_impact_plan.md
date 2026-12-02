@@ -14,9 +14,9 @@
 | ID | Recommendation & Owner | Baseline (Verified Data) | Low / Base / High Estimate | First Signal / Confirm |
 |---|---|---|---|---|
 | **R1** | Zone & Monsoon readiness plan for Top-5 zones `ER, NR, NCR, ECR, NER` (Zone + Ops Mgrs) | `469,060` journeys, `399,991` delayed (`85.28%` vs `71.8886%` exact avg); Monsoon overall `92.82%` | `15,698 / 31,395 / 47,093` delayed journeys avoided (`2.1M / 4.2M / 6.3M` delay-min, approximate), **estimate** *(Zone×Monsoon pending `ir_train.csv`)* | `4` weeks / `1 full season` vs prior year |
-| **R2** | Prioritize track-doubling & electrification on single-track Diesel routes (Capital Planning) | `79,220` journeys at `87.34%` vs `64.96%` on doubled Electric (`22.38`-pt gap) | `4,432 / 8,865 / 13,297` delayed journeys avoided (`25/50/75%` gap), **estimate** *(delay-min pending `ir_train.csv`)* | `4` weeks / `1 full season` post-upgrade |
+| **R2** | Prioritise track-doubling & electrification on single-track Diesel routes (Capital Planning) | `79,220` journeys at `87.34%` vs `64.96%` on doubled Electric (`22.38`-pt gap) | `4,432 / 8,865 / 13,297` delayed journeys avoided (`25/50/75%` gap), **estimate** *(delay-min pending `ir_train.csv`)* | `4` weeks / `1 full season` post-upgrade |
 | **R3** | Target `Track Congestion` (`22.4%`) & `Late Incoming Rake` (`15.0%`) hotspots (Scheduling & Rake Ops) | `403,876` delayed journeys (`37.45%` of all delays; `56.1M` delay-min) | `40,388 / 80,775 / 121,163` delayed journeys avoided (`5.6M / 11.2M / 16.8M` delay-min, `10/20/30%`), **estimate** | `4` weeks / `12` weeks or `1 full season` |
-| **R4** | Deprioritize time-of-day departure re-timing (Scheduling Team) | `70.88%` (Evening) to `74.65%` (Late Night) — narrow `3.77`-pt spread | Avoids wasted schedule churn; redirects effort to `R1` & `R3` | Immediate planning shift |
+| **R4** | Deprioritise time-of-day departure re-timing (Scheduling Team) | `70.88%` (Evening) to `74.65%` (Late Night) — narrow `3.77`-pt spread | Avoids wasted schedule churn; redirects effort to `R1` & `R3` | Immediate planning shift |
 | **R5** | Conduct physical inspections using Wilson 95% lower-bound train rank (Field Ops) | Train `11821` (`ER`, `42` journeys, `100%` raw -> `91.62%` Wilson LB) | Eliminates chasing tied small samples (`<=42` runs) | `4` weeks (first 20 trains inspected) |
 
 ---
@@ -46,7 +46,7 @@
 
 | Field | Detail |
 |---|---|
-| **Recommendation** | Capital Planning prioritizes track-doubling and electrification projects on single-track non-electrified Diesel routes (`track_doubled = 0, is_electrified = 0`). |
+| **Recommendation** | Capital Planning prioritises track-doubling and electrification projects on single-track non-electrified Diesel routes (`track_doubled = 0, is_electrified = 0`). |
 | **Problem it solves** | Finding 3 (`infra_analysis.csv`): Single-track non-electrified Diesel journeys (`79,220`) experience an `87.34%` delay rate versus `64.96%` on double-track electrified routes (`799,209` journeys)—a `22.38`-percentage-point gap. |
 | **Lever** | Target civil doubling and 25kV AC electrification CAPEX toward single-track Diesel segments. |
 | **Projected impact (Low / Base / High)** | Closing `25% / 50% / 75%` of the `22.38`-pt gap across `79,220` single-track Diesel journeys:<br>- **Low (25%):** `4,432` delayed journeys avoided (`0.41%` of network delays), **estimate**.<br>- **Base (50%):** `8,865` delayed journeys avoided (`0.82%`), **estimate**.<br>- **High (75%):** `13,297` delayed journeys avoided (`1.23%`), **estimate**.<br>*(Delay-minutes avoided requires `ir_train.csv` because `infra_analysis.csv` in notebook output omits `avg_delay_minutes`.)* |
@@ -82,5 +82,5 @@
 
 ### Cards R4–R5: Scheduling Discipline & Confidence-Aware Inspection
 
-- **R4 (Deprioritize time-of-day rescheduling — Scheduling Team):** Departure time-of-day buckets vary by only `3.77` percentage points (`70.88%` Evening to `74.65%` Late Night), so shifting departure hours will not materially fix network delays compared with `R1`–`R3`.
+- **R4 (Deprioritise time-of-day rescheduling — Scheduling Team):** Departure time-of-day buckets vary by only `3.77` percentage points (`70.88%` Evening to `74.65%` Late Night), so shifting departure hours will not materially fix network delays compared with `R1`–`R3`.
 - **R5 (Wilson-ranked train inspection — Field Ops):** Start physical route/rake inspections with Train `11821` (`Mail/Express`, `ER`, `42` journeys, `91.62%` Wilson 95% lower bound) and work down `Data/top_worst_trains.csv` rather than raw `100%`-tied small samples (`<= 42` journeys). Confirm initial `20`-train audit completion within `4` weeks.
