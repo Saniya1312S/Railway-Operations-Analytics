@@ -13,3 +13,5 @@ flowchart LR
     E --> F["06_wbr_metrics & 07_exceptions & 08_dive_deep"]
     E --> G["09_pilot_scorecard & 10_data_health"]
 ```
+
+*How to read this diagram: Follow left-to-right from `ir_train.csv` (`01`–`02`), load validation (`03`), and feature banding (`04`) into the journey mart (`05`) that feeds WBR, exceptions, and pilot scorecards (`06`–`10`).*

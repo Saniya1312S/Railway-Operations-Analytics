@@ -21,6 +21,7 @@
 | **R1 gap-closure & Top-5 count** | `README.md`, `08_recommendation_impact_plan.md`, `Excel` | `15,696 / 31,392 / 47,088` (`25/50/75%` gap closure to `71.89%` on `399,991` delayed in Top-5) | **Checked, no change** (`0` hits of `76,010–228,029`); added separate `10%/20%/30%` sensitivity note (`39,999 / 79,998 / 119,997`) in `08` | Matches `zone_analysis.csv` (`399,991 / 469,060 = 85.28%`) |
 | **R2 (`4,432 / 8,865 / 13,297`)** | `README.md`, `08`, `Excel`, `recommendations_impact_summary.csv` | `79,220 x (87.34% - 64.96%) x 25/50/75%` = `4,432 / 8,865 / 13,297` | **Checked, no change** (`0` hits of `9,449` or `14,173`) | Exact `infra_analysis.csv` gap-closure math |
 | **SQL execution & wording** | `README.md`, `SQL/README.md`, `03_build_railway_impact_data.py` | `SQL/01–10` marked `not executed: needs ir_train.csv`; `"reduced"` in `03` comment | **Checked & cleaned:** `8` DuckDB queries ran in notebook; `SQL/01–10` unexecuted (`ir_train.csv` absent); `"reduced"` -> `"avoided"` | Accurate execution scope & wording |
+| **Audit polish & image/dashboard guides** | `README.md`, `SQL/README.md`, `Excel/Railway_Delay_Workbook.xlsx` | `README` `31,392` (`71.89%` rounded) vs `Excel` `31,395.17` (`=Analysis!$E$22` exact); bare image tag | Verified Excel `Analysis!$E$22` already uses `=D22/C22` (`71.8886%` -> `31,395.17`), logged `3.17` rounding diff vs `kpi_summary.csv`; added alt text, caption, Dashboard/Excel guides, and Mermaid reading notes | Audit transparency & visual documentation |
 
 ---
 

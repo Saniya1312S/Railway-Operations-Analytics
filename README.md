@@ -6,7 +6,9 @@
 >
 > **Data file note:** `ir_train.csv` is not included in this repository because of its size (`337 MB`); download it and put it in `Data/` to run the full DuckDB pipeline (`Python/02_export_zone_season_when_csv_ready.py`).
 
-![Indian Railway Delay Analytics Dashboard](Images/dashboard_page1.png)
+![Power BI Executive Overview dashboard showing 71.89 percent delay rate, 97.73 min average delay, 1.50M journeys, zone slicer, five bar charts, and correlation table](Images/dashboard_page1.png)
+
+**Figure 1. Power BI Executive Overview (Page 1).** Displays `71.89` delay rate %, `97.73` min avg delay, `41.19` severe share %, `1.50M` journeys, `Zones` slicer, five charts (`ER` `89.32`, `Monsoon` `93`, `Track Congestion` `22`, `Diesel` `87` vs `65`, `Passenger` `88`), and correlations. Supports `R1`–`R3`. *(Header has minor typo `"IINDIAN"`.)*
 
 | 1,500,000 | 71.89% | 28.11% | 97.73 min | 37.45% |
 |:---:|:---:|:---:|:---:|:---:|
@@ -67,6 +69,8 @@ flowchart TD
     E2 --> A2["Action R2: Prioritize track-doubling & electrification CAPEX"]
     E3 --> A3["Action R3/R5: Rake turnaround buffers + Wilson-ranked train inspections (Train 11821)"]
 ```
+
+*How to read this diagram: Follow top-to-bottom from the overall delay problem to its three root causes, the verified metrics beneath each cause, and the mapped actions (`R1`–`R5`).*
 
 | Stakeholder | Decision Needed | Primary Artifact |
 |---|---|---|
@@ -134,10 +138,41 @@ All numbers below are **projected, estimates based on stated assumptions** compu
 
 ---
 
-## 8. Dashboards (Excel & Power BI)
+## 8. Dashboard Guide (Excel & Power BI)
 
-- **Excel Workbook (`Excel/Railway_Delay_Workbook.xlsx`):** Built strictly from the `10` verified aggregated CSVs in `Data/` (`1.5M` raw rows exceed Excel's `1,048,576`-row limit). Features `Executive_Dashboard` (5 KPI cards + 4 charts), `Analysis`, **`Zone_Season_Heatmap`** (all-season priority with conditional formatting + `Zone x Season` grid awaiting `ir_train.csv`), `Impact_Calculator`, **`Lane_Scorecard`**, **`WBR_View`**, **`Exceptions`**, **`Pilot_Scorecard`**, `Insights`, `Checks` (`12` tests, all `PASS`), and `Data_Notes`.
-- **Power BI Dashboard:** `Images/dashboard_page1.png` captures Page 1 (`Executive Overview`: `71.89%` delay rate, `97.73` avg min, `41.19%` severe share, `1.50M` journeys). Full 7-page specifications (including `Monsoon Readiness Heatmap`, `Recommendations & Impact`, and `WBR View`) and DAX measures live in [`PowerBI/`](PowerBI/). *(No `.pbix` file is committed in the repo.)*
+- **Status:** **Excel:** built (`Excel/Railway_Delay_Workbook.xlsx`, `20` sheets, `0` PivotTables, `4` charts, `12/12` `PASS`; `Zone x Season` grid marked `PENDING ir_train.csv`). **Power BI:** specifications only (`PowerBI/PAGE_SPEC.md`, `7` planned pages) plus screenshot of Page 1 (`Images/dashboard_page1.png`; no `.pbix` file in repo).
+- **How to use it:** In Excel `Impact_Calculator`, select `Low`, `Base`, or `High` in the blue scenario dropdown (`B5`) or adjust `R3` reduction `%` (`B9`) to recalculate delayed journeys and delay-minutes avoided. Use `Zone_Season_Heatmap` and `Lane_Scorecard` to filter priority zones (`ER`–`NER`) by `Promise Reliability %`.
+
+### Excel Workbook Guide (`Excel/Railway_Delay_Workbook.xlsx`)
+Blue text on light-blue fill marks editable assumptions; amber `PENDING` cells await `ir_train.csv`; `Impact_Calculator` uses a `Low / Base / High` scenario dropdown (`B5`).
+
+| Sheet | Purpose | What to Look At |
+|---|---|---|
+| `README_Guide` | Navigation & colour rules | Sheet map, blue-input / amber-pending colour legend |
+| `Executive_Dashboard` | Headline KPIs and visual story | `5` live KPI cards + `4` charts |
+| `Analysis` | Formula-driven operational tables | Zones, seasons, causes, infrastructure, distance |
+| `Zone_Season_Heatmap` | Signature Feature: Monsoon Readiness | All-season zone priority rank + `Zone x Season` grid (`PENDING ir_train.csv`) |
+| `Impact_Calculator` | What-if gap-closure model | `R1` Top-5 zones, `R2` Single-track Diesel, `R3` Congestion + Late Rake |
+| `Insights` | Decision-ready findings | Top `6` findings (`Insight / So what / Action / Confidence`) |
+| `WBR_View` | Weekly business review scorecard | Input readiness vs lagging reliability KPIs |
+| `Exceptions` | High-delay exception alerts | Zones/lanes exceeding `80%` delay threshold |
+| `Pilot_Scorecard` | Pre-Monsoon corridor pilot tracker | `4`-week signal, `1`-season confirmation, and turnaround stop rules |
+| `Lane_Scorecard` | Transport-style lane table | `Promise Reliability % = 100 - Delay Rate %` across `16` zones |
+| `Checks` | Automated reconciliation audit | `12` formula tests (`100% PASS` on `1.5M` journeys & `1.078M` delays) |
+| `Data_Notes` | Synthetic data caveats | Why `71.89%` is synthetic and what awaits `ir_train.csv` |
+| `Data_*` (`8` sheets) | Aggregated notebook CSV tables | `Data_KPIs`, `Data_Zones`, `Data_Seasons`, `Data_Trains`, `Data_Causes`, `Data_Infra`, `Data_Distance`, `Data_Top_Trains` |
+
+### Power BI Dashboard (`PowerBI/PAGE_SPEC.md` — Planned Specs + Page 1 Screenshot)
+
+| Page / Status | Business Question | Main KPIs / Visuals | Slicers / Inputs | Supports |
+|---|---|---|---|---|
+| **1. Executive Overview** *(screenshot in `Images/dashboard_page1.png`)* | Which zones and seasons drive the `71.89%` delay rate? | `4` KPI cards (`71.89%`, `97.73` min, `41.19%`, `1.50M`), zone/season/cause/infra/train-type charts, correlation table | `Zones` (`zone_abbr`) | `R1`–`R3` |
+| **2. Operational Performance** *(planned)* | Does time-of-day (`70.9%–74.7%`) or service class (`88.0%` vs `44.3%`) drive delays? | Train Type, Time of Day, Distance Band charts | `zone_abbr`, `train_segment` | `R4` |
+| **3. Root-Cause & Infrastructure** *(planned)* | Which causes & track types associate most with delays? | Primary Cause Pareto (`22.41%` Congestion, `19.37%` Flooding, `15.04%` Late Rake), Infra bar (`87.34%` vs `64.96%`) | `traction_type`, `track_doubled` | `R2`, `R3` |
+| **4. Management Insights & Zone Drill-Through** *(planned)* | Which trains need physical inspection without chasing `100%` small-sample ties? | Top-20 Wilson-ranked trains (`Train 11821`, `91.62%` LB) | `zone_abbr` | `R5` |
+| **5. Monsoon Readiness Heatmap** *(planned)* | Which 10 zones require pre-Monsoon drainage & congestion prep first? | `Zone x Season` heatmap (`pending ir_train.csv`) + Top-10 priority table | `season`, `zone_abbr` | `R1` |
+| **6. Recommendations and Impact** *(planned)* | How many delayed journeys & delay-minutes could `R1`–`R3` avoid? | Scenario bars + `4`-week / `1`-season validation table | `scenario` (`Low/Base/High`), `rec_id` | `R1`–`R3` |
+| **7. Weekly Business Review (WBR View)** *(planned)* | Are readiness & turnaround inputs executing ahead of peaks? | Input checklists vs Output delay KPIs (`71.89%`, `85.28%` Top-5) | Reporting week | `R1`, `R3`, `R5` |
 
 ---
 
