@@ -6,7 +6,7 @@
 
 | Item | Detail |
 |---|---|
-| Project | Indian Railway Operations Delay Analytics |
+| Project | Indian Railways Operations Delay Analytics |
 | Requested by (assumed) | Senior Operations Management & Zone Leadership |
 | Business problem | Journey-level logs (`1.5M` rows) lack aggregated visibility by zone, season, train class, infrastructure, and cause. |
 | Goal | A reproducible Python -> DuckDB SQL -> Excel / Power BI decision framework ranking zones, causes, and seasonal readiness. |

@@ -62,3 +62,7 @@
 - Documented **95% Wilson lower bound** and **Pearson correlation** as 1-page Method Cards in `docs/statistical_appendix.md` and added `"Concepts in Plain Words"` to `docs/interview_kit.md`.
 - Added `Start_Here` sheet and 4-group tab colours to `Excel/Railway_Delay_Workbook.xlsx` via Excel COM (`21` sheets, `0` formula errors, `12/12 PASS`).
 - **Manual PDF/DOCX note:** `Documentation/IR_Project_Report.*` were left untouched and need manual re-export if updated to the new title.
+
+## Manual: re-export
+- `Images/dashboard_page1.png`: Fix the title text box on Page 1 in Power BI Desktop (`INDIAN`, not `IINDIAN`) and re-export `Images/dashboard_page1.png` (also widen chart labels so `Flooding / Waterlogg...`, `Passenger Tr...`, `Superfast Ex...`, and `Average of delay_ra...` are not truncated).
+- `Documentation/IR_Project_Report.*` (DOCX/PDF): Re-export with the updated project title `"On-Time Network: Reliability and Delay Root-Cause Analytics on 1.5M Simulated Rail Journeys"`.

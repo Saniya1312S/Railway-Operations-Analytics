@@ -110,12 +110,12 @@ This repo keeps **two** statistical methods: **95% Wilson lower bound** (Finding
 
 ![Power BI Executive Overview dashboard showing 71.89 percent delay rate, 97.73 min average delay, 1.50M journeys, zone slicer, five bar charts, and correlation table](Images/dashboard_page1.png)
 
-**Figure 1. Power BI Executive Overview (Page 1).** Displays 71.89% delay rate, 97.73 min avg delay, 41.19% severe share, 1.50M journeys, Zones slicer, five charts, and correlations. Supports R1–R3. *(Header has minor typo `"IINDIAN"` to fix on rebuild.)*
+**Figure 1. Power BI Executive Overview (Page 1).** Displays 71.89% delay rate, 97.73 min avg delay, 41.19% severe share, 1.50M journeys, Zones slicer, five charts, and correlations. Supports R1–R3. *(Header has a doubled-letter typo to fix on rebuild.)*
 
 ## 11. Limitations, Assumptions, and What I Would Do Next
 
 - **Limitations & key assumptions:** Synthetic 71.89% delay rate; `ir_train.csv` (337 MB) absent so `Zone x Season` Monsoon heatmap and `SQL/01`–`10` are unexecuted; no money/passenger fields (`delay_minutes` is cost proxy); R1 delay-minutes are approximate (`avg_delay / delay_rate`).
-- **What I would do next:** (1) Supply `ir_train.csv` to populate `Zone x Season`; (2) build Pages 1–7 in Power BI Desktop and fix `"IINDIAN"`; (3) run the 30/60/90-day pre-Monsoon pilot.
+- **What I would do next:** (1) Supply `ir_train.csv` to populate `Zone x Season`; (2) build Pages 1–7 in Power BI Desktop and fix the Page 1 header typo; (3) run the 30/60/90-day pre-Monsoon pilot.
 
 ## 12. Repo Map, How to Reproduce, and Glossary
 
