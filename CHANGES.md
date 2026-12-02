@@ -18,6 +18,9 @@
 | **Top-5 zone list** | `Data/zone_analysis.csv`, `08` | `ER, NR, NCR, ECR, NER` | **Checked, no change** (`89.32%, 87.56%, 84.95%, 84.77%, 79.84%`) | Confirmed against Notebook cell 32 |
 | **Public wording & title** | `README.md`, `00`, `interview_kit.md`, Notebook, Excel | Contained company-specific framing & LP labels | Renamed to `"On-Time Network: Reliability and Delay Root-Cause Analytics on 1.5M Simulated Rail Journeys"` + `"Decision this supports: ..."` and removed company-specific labels | Public portfolio alignment |
 | **Independent verification** | `Python/verify_numbers.py` | Read `Data/*.csv` | Reads directly from `Python/Indian_Railway_Delay_Analysis.ipynb` saved cell outputs; prints `[SKIP]` for missing `ir_train.csv` | Independent source verification |
+| **R1 gap-closure & Top-5 count** | `README.md`, `08_recommendation_impact_plan.md`, `Excel` | `15,696 / 31,392 / 47,088` (`25/50/75%` gap closure to `71.89%` on `399,991` delayed in Top-5) | **Checked, no change** (`0` hits of `76,010–228,029`); added separate `10%/20%/30%` sensitivity note (`39,999 / 79,998 / 119,997`) in `08` | Matches `zone_analysis.csv` (`399,991 / 469,060 = 85.28%`) |
+| **R2 (`4,432 / 8,865 / 13,297`)** | `README.md`, `08`, `Excel`, `recommendations_impact_summary.csv` | `79,220 x (87.34% - 64.96%) x 25/50/75%` = `4,432 / 8,865 / 13,297` | **Checked, no change** (`0` hits of `9,449` or `14,173`) | Exact `infra_analysis.csv` gap-closure math |
+| **SQL execution & wording** | `README.md`, `SQL/README.md`, `03_build_railway_impact_data.py` | `SQL/01–10` marked `not executed: needs ir_train.csv`; `"reduced"` in `03` comment | **Checked & cleaned:** `8` DuckDB queries ran in notebook; `SQL/01–10` unexecuted (`ir_train.csv` absent); `"reduced"` -> `"avoided"` | Accurate execution scope & wording |
 
 ---
 

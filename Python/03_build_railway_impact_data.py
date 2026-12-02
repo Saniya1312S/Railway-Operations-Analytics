@@ -39,7 +39,7 @@ def main():
         avg_m = float(z["avg_delay_minutes"])
         ex_j = max(0.0, d - n * network_rate)
         excess_journeys_top5 += ex_j
-        # Scale total delay minutes proportionally by share of delayed journeys reduced (conservative, uses zone avg)
+        # Scale total delay minutes proportionally by share of delayed journeys avoided (approximate, uses zone avg)
         excess_delay_mins_top5 += ex_j * (avg_m / r)  # implied avg delay per delayed journey in that zone
 
     for scen, share in [("Low", 0.25), ("Base", 0.50), ("High", 0.75)]:
