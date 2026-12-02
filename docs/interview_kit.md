@@ -6,7 +6,13 @@
 
 ---
 
-## 1. Two-Minute Explanation Script (No Notes)
+## 1. 60-Second Spoken Pitch
+
+> Across `1.5 million` simulated rail journeys spanning `16` zones, `71.89%` (`1,078,329`) are delayed by at least `15` minutes with a `97.73`-minute average delay, yet raw logs give operations teams no lane-level reliability scorecard. Using Python, DuckDB SQL, and a `21`-sheet aggregated Excel workbook (`Lane_Scorecard`, `WBR_View`, `Impact_Calculator`), I translated delays into `Promise Reliability %` (`28.11%` baseline) and isolated three operational drivers: five high-delay zones (`ER` `89.32%` down to `NER` `79.84%`) hold `399,991` delays, `Monsoon` reaches `92.82%` vs `48.56%` in Summer, and `Track Congestion` plus `Late Incoming Rake` drive `37.45%` of all delays. I also fixed a `100%`-tie SQL ranking bug with a `95%` Wilson lower bound, putting `Train 11821` (`91.62%`) first for field audit. Closing half the Top-5 zone gap avoids an estimated `31,395` delays, testable via a `4`-week corridor pilot and `1`-season confirmation, with `Zone x Season` pending `ir_train.csv`.
+
+---
+
+## 2. Two-Minute Explanation Script (No Notes)
 
 1. **Business problem:** Across `1.5M` simulated journeys (`45` columns, `16` zones), `71.89%` (`1,078,329`) are delayed (`97.73` min avg), yet raw logs offer no lane-level reliability scorecard.
 2. **Data & validation:** I audited `1.5M` rows in Python (`0` nulls, `0` duplicates, bimodal delay `<=14` min on time vs `>=37` min delayed), ran `8` DuckDB SQL queries (`SQL/railway_delay_analysis.sql`), and verified all `21` notebook-output figures in `Python/verify_numbers.py` plus `12` Excel `Checks` (`ALL PASS`).
@@ -16,7 +22,17 @@
 
 ---
 
-## 2. Three STAR Stories
+## 3. Concepts in Plain Words (One-Page Quick Reference)
+
+- **95% Wilson lower bound:** A conservative floor on a train's delay rate that penalizes small journey counts so `42`-run `Train 11821` (`91.62%`) outranks smaller `100%` ties.
+- **Pearson correlation:** A `-1` to `+1` score for linear movement together (`+0.379` for `season_severity_score` vs `delay_minutes`); moderate strength, does not prove cause.
+- **What a pilot is:** Tracking weekly delay rates on selected `ER` and `NR` corridors ahead of Monsoon against prior-year matching seasons.
+- **First sign vs confirmed:** "First sign" (`4` weeks) checks early weekly direction; "confirmed" (`1 full season`) compares against prior-year Monsoon because seasonal severity (`+0.379`) dominates week-to-week noise.
+- **Why estimates, not results:** The dataset is synthetic (`71.89%` delay rate) with no live pilot, so `15,698 / 31,395 / 47,093` are labelled projections.
+
+---
+
+## 4. Three STAR Stories
 
 ### Story A — Dive Deep (Q8 Small-Sample "100%-Tie" Bug)
 - **Situation:** Ranking `(train_number, zone_abbr)` pairs (`>= 20` journeys) by raw `delay_rate_pct` returned `20` tied trains all at `100.00%`.
