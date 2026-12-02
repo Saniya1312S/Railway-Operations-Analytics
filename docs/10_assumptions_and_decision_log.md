@@ -23,3 +23,5 @@
 | **A2** | Gap-closure shares (`R1` Top-5 zones, `R2` Infra) | `25% / 50% / 75%` gap closure | Standard scenario range without overclaiming 100% parity. | 4-week corridor pilot -> 1-season YoY comparison. |
 | **A3** | Operational cause reduction (`R3` Congestion + Late Rake) | `10% / 20% / 30%` reduction | Dataset logs one primary cause per journey; secondary drivers are hidden. | Junction slot & spare-rake pilot over 12 weeks. |
 | **A4** | Implied avg delay per delayed journey in Top-5 zones (`R1`) | `zone_avg_delay / zone_delay_rate` | Approximates delayed-only mean delay per zone from `zone_analysis.csv` until `ir_train.csv` provides exact per-zone delayed averages. | Exact figure computed when `ir_train.csv` is supplied. |
+
+Delay rate uses the exact ratio delayed journeys / total journeys (71.8886%), not the rounded 71.89%.

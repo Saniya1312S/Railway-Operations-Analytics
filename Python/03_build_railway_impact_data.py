@@ -22,12 +22,12 @@ def main():
     infra = pd.read_csv(os.path.join(DATA_DIR, "infra_analysis.csv"))
 
     total_delayed = float(kpi["delayed_journeys"])
-    network_rate = float(kpi["delay_rate_pct"]) / 100.0  # 71.89%
+    network_rate = total_delayed / float(kpi["total_journeys"])  # exact 1,078,329 / 1,500,000 = 0.718886
     total_delay_minutes_approx = float(kpi["total_journeys"]) * float(kpi["avg_delay_minutes_all_journeys"])
 
     rows = []
 
-    # R1 (All-season Top 5 Zones from zone_analysis.csv vs Network Avg 71.89%)
+    # R1 (All-season Top 5 Zones from zone_analysis.csv vs exact Network Avg 1,078,329 / 1,500,000)
     # Note: Monsoon-specific Zone x Season split requires ir_train.csv -> Data/zone_season_analysis.csv
     top5 = zones.head(5)  # ER, NR, NCR, ECR, NER
     excess_journeys_top5 = 0.0
@@ -35,7 +35,7 @@ def main():
     for _, z in top5.iterrows():
         n = float(z["total_journeys"])
         d = float(z["delayed_journeys"])
-        r = float(z["delay_rate_pct"]) / 100.0
+        r = d / n  # exact zone delay rate matching Excel Analysis!E6:E10
         avg_m = float(z["avg_delay_minutes"])
         ex_j = max(0.0, d - n * network_rate)
         excess_journeys_top5 += ex_j

@@ -11,7 +11,7 @@
 1. **Business problem:** Across `1.5M` simulated journeys (`45` columns, `16` zones), `71.89%` (`1,078,329`) are delayed (`97.73` min avg), yet raw logs offer no lane-level reliability scorecard.
 2. **Data & validation:** I audited `1.5M` rows in Python (`0` nulls, `0` duplicates, bimodal delay `<=14` min on time vs `>=37` min delayed), ran `8` DuckDB SQL queries (`SQL/railway_delay_analysis.sql`), and verified all `21` notebook-output figures in `Python/verify_numbers.py` plus `12` Excel `Checks` (`ALL PASS`).
 3. **Three key findings:** (1) Five zones (`ER` `89.32%` down to `NER` `79.84%`) far lag `SWR` (`50.22%`), while **Monsoon** spikes to `92.82%` vs Summer `48.56%`; (2) single-track non-electrified diesel routes (`87.34%`) lag doubled electric (`64.96%`), whereas time-of-day is flat (`70.9%–74.7%`); (3) `Track Congestion` (`22.41%`) and `Late Incoming Rake` (`15.04%`) are mutually exclusive primary causes driving `37.45%` of delays.
-4. **Recommendation, estimate & pilot:** I proposed a pre-Monsoon pilot in the Top-5 zones (`R1`), congestion/rake turnaround staging (`R3`), CAPEX prioritization on single-track diesel routes (`R2`), and Wilson-ranked train inspections starting with Train `11821` (`R5`). Closing `50%` of the all-season Top-5 gap is estimated to avoid `31,392` delayed journeys (approximate `4.2M` delay-minutes), with a `4`-week corridor signal and `1`-full-season YoY confirmation (Monsoon-specific Top-5 estimate pending `ir_train.csv`).
+4. **Recommendation, estimate & pilot:** I proposed a pre-Monsoon pilot in the Top-5 zones (`R1`), congestion/rake turnaround staging (`R3`), CAPEX prioritization on single-track diesel routes (`R2`), and Wilson-ranked train inspections starting with Train `11821` (`R5`). Closing `50%` of the all-season Top-5 gap is estimated to avoid `31,395` delayed journeys (approximate `4.2M` delay-minutes), with a `4`-week corridor signal and `1`-full-season YoY confirmation (Monsoon-specific Top-5 estimate pending `ir_train.csv`).
 5. **Next step:** Supply `ir_train.csv` to populate `Zone x Season` (`zone_season_analysis.csv`) and execute the `30/60/90`-day pre-Monsoon launch plan.
 
 ---
@@ -28,7 +28,7 @@
 - **Situation:** Operations teams lacked a clear launch sequence before Monsoon (`92.82%` delay rate) and risked wasting effort on hourly schedule tweaks (`70.9%–74.7%`).
 - **Task:** Build a transport-style lane scorecard and 30/60/90-day pilot plan without inventing missing financial costs.
 - **Action:** Built `Lane_Scorecard` (`Promise Reliability % = 100 - Delay Rate %`), `Exceptions` (`>80%` delay), `Pilot_Scorecard`, and `Impact_Calculator` in `Excel/Railway_Delay_Workbook.xlsx` using `delay_minutes` as the cost proxy.
-- **Result (Estimated):** Focused effort on `R1` (`15,696 / 31,392 / 47,088` estimated delayed journeys avoided) and `R3` (`40,388 / 80,775 / 121,163`), timed to a `4`-week signal and `1`-season confirmation.
+- **Result (Estimated):** Focused effort on `R1` (`15,698 / 31,395 / 47,093` estimated delayed journeys avoided) and `R3` (`40,388 / 80,775 / 121,163`), timed to a `4`-week signal and `1`-season confirmation.
 
 ### Story C — Ownership of Data Accuracy (Notebook Truthfulness & Pending CSV Discipline)
 - **Situation:** The `337 MB` `ir_train.csv` file is not committed in git, blocking `Zone x Season` recalculation, and Section 14 notebook text rounded correlations differently from Section 12.
@@ -58,5 +58,5 @@
 - **Resume bullets:**
   - Analyzed `1.5 million` simulated railway journeys (`45` columns) in Python and DuckDB SQL, showing delays concentrate in five zones (`ER` `89.3%` vs `SWR` `50.2%`), Monsoon (`92.8%` vs Summer `48.6%`), and single-track diesel routes (`87.3%` vs `65.0%` doubled electric).
   - Diagnosed and fixed a small-sample `100%`-tie ranking flaw in DuckDB SQL using a `95%` Wilson lower bound, prioritizing Train `11821` (`ER`, `91.62%` lower bound) for physical inspection.
-  - Built an aggregated Excel workbook (`Lane_Scorecard`, `WBR_View`, `Exceptions`, `Pilot_Scorecard`, `12` `PASS` checks) and estimated via gap-closure modeling that closing `50%` of the all-season Top-5-zone gap could avoid `31,392` delayed journeys (approximate `4.2M` delay-minutes), validated over a `4`-week signal and `1`-season YoY comparison.
+  - Built an aggregated Excel workbook (`Lane_Scorecard`, `WBR_View`, `Exceptions`, `Pilot_Scorecard`, `12` `PASS` checks) and estimated via gap-closure modeling that closing `50%` of the all-season Top-5-zone gap could avoid `31,395` delayed journeys (approximate `4.2M` delay-minutes), validated over a `4`-week signal and `1`-season YoY comparison.
 - **Honest limitation:** This is a synthetic/simulated dataset (`71.89%` delay rate) with no cost, revenue, or passenger-count fields and no live pilot run; `ir_train.csv` (`337 MB`) is excluded from git, so `Zone x Season` Monsoon specifics remain pending until the CSV is supplied.
