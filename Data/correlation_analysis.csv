@@ -1,0 +1,13 @@
+feature,correlation_with_delay_minutes
+season_severity_score,0.378927
+route_historical_ontime_pct,-0.3738
+zone_congestion_index,0.227412
+zone_fog_index,0.151642
+distance_km,-0.131248
+fog_risk_score,0.087749
+loco_age_years,0.065923
+scheduled_travel_hours,-0.051656
+coach_age_years,0.03647
+psr_count,0.016963
+maintenance_score,-0.005834
+seat_utilisation_pct,0.000255

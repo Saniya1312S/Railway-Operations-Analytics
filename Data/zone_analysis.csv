@@ -1,0 +1,17 @@
+zone,zone_abbr,total_journeys,delayed_journeys,delay_rate_pct,avg_delay_minutes,delay_rank
+Eastern Railway (ER),ER,93698,83695,89.32,120.52,1
+Northern Railway (NR),NR,93185,81590,87.56,118.03,2
+North Central Railway (NCR),NCR,93754,79642,84.95,114.6,3
+East Central Railway (ECR),ECR,93888,79590,84.77,114.03,4
+North Eastern Railway (NER),NER,94535,75474,79.84,107.41,5
+Central Railway (CR),CR,93702,73563,78.51,106.5,6
+West Central Railway (WCR),WCR,93621,71916,76.82,103.54,7
+Western Railway (WR),WR,93318,70076,75.09,102.35,8
+North Western Railway (NWR),NWR,93621,67985,72.62,98.06,9
+South Eastern Railway (SER),SER,93947,62989,67.05,91.67,10
+East Coast Railway (ECoR),ECoR,93551,61743,66.0,89.84,11
+South East Central Railway (SECR),SECR,93978,60130,63.98,87.38,12
+South Central Railway (SCR),SCR,93495,59642,63.79,87.42,13
+Southern Railway (SR),SR,94165,53036,56.32,78.19,14
+Northeast Frontier Railway (NFR),NFR,93694,50124,53.5,73.98,15
+South Western Railway (SWR),SWR,93848,47134,50.22,70.3,16

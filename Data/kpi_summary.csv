@@ -1,0 +1,2 @@
+total_journeys,delayed_journeys,delay_rate_pct,on_time_pct,avg_delay_minutes_all_journeys,avg_delay_minutes_delayed_only,median_delay_minutes_delayed_only,severe_delay_share_pct
+1500000,1078329,71.89,28.11,97.73,133.21,127.0,41.19
