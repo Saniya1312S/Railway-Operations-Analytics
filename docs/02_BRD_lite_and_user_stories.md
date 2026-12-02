@@ -6,7 +6,7 @@
 
 | Item | Detail |
 |---|---|
-| Project | Indian Railway Operations Delay Analytics |
+| Project | Indian Railways Operations Delay Analytics |
 | Requested by (assumed) | Senior Operations Management & Zone Leadership |
 | Business problem | Journey-level logs (`1.5M` rows) lack aggregated visibility by zone, season, train class, infrastructure, and cause. |
 | Goal | A reproducible Python -> DuckDB SQL -> Excel / Power BI decision framework ranking zones, causes, and seasonal readiness. |
@@ -29,7 +29,7 @@
 
 | ID | User Story | Acceptance Criteria |
 |---|---|---|
-| **US-1** | As an **Operations Manager**, I want zones ranked by delay rate and delayed volume, so that big high-delay zones (`ER`, `NR`, `NCR`) are prioritized first. | `Zone_Season_Heatmap` ranks all 16 zones and computes excess delayed journeys vs `71.89%`. |
+| **US-1** | As an **Operations Manager**, I want zones ranked by delay rate and delayed volume, so that big high-delay zones (`ER`, `NR`, `NCR`) are prioritised first. | `Zone_Season_Heatmap` ranks all 16 zones and computes excess delayed journeys vs `71.89%`. |
 | **US-2** | As a **Scheduling Lead**, I want seasonal and time-of-day comparisons, so that I focus buffers on Monsoon (`92.82%`) rather than hourly rescheduling (`70.9%–74.7%`). | `season_analysis` and `time_analysis` tables appear side by side in `Analysis` and Power BI spec. |
 | **US-3** | As a **Field Ops Manager**, I want small-sample train noise filtered out, so that inspections start with statistically reliable problem trains. | `top_worst_trains` sorts by `wilson_lower_bound_pct`, ranking Train `11821` (`ER`, `42` journeys, `91.62%` LB) #1. |
 | **US-4** | As an **Analyst**, I want automated proof that aggregated CSVs match the notebook. | `Excel/Railway_Delay_Workbook.xlsx` `Checks` shows `ALL PASS` and `verify_numbers.py` passes all checks. |

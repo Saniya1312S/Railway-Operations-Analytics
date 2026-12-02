@@ -43,7 +43,7 @@ flowchart LR
     C2 --> E2["Evidence: Single-track Diesel 87.34% vs Doubled Electric 64.96%"]
     C3 --> E3["Evidence: 241,693 Congestion + 162,183 Late Rake = 37.45%"]
     E1 --> A1["Action R1: Pre-Monsoon readiness in Top-5 zones"]
-    E2 --> A2["Action R2: Prioritize track-doubling & electrification"]
+    E2 --> A2["Action R2: Prioritise track-doubling & electrification"]
     E3 --> A3["Action R3/R5: Turnaround buffers + Wilson train audits"]
     A1 --> R1["Expected Result (est.): 31,395 delays avoided (50% gap), 4w / 1 season"]
     A2 --> R2["Expected Result (est.): 8,865 delays avoided (50% gap), 4w / 1 season"]
@@ -70,7 +70,7 @@ flowchart LR
 
 - **Finding 1: Five zones concentrate 37.1% of all network delays.** What we found: `ER` (89.32%), `NR` (87.56%), `NCR` (84.95%), `ECR` (84.77%), and `NER` (79.84%) combine for 399,991 delays out of 469,060 runs (85.28% vs `SWR` 50.22%). Why it matters: Fixing five zones reaches over a third of delays. What to do: R1: Pre-Monsoon readiness in the Top-5 zones. How sure: High (~93,000+ runs per zone).
 - **Finding 2: Monsoon drives the sharpest seasonal spike.** What we found: Monsoon (500,798 runs, one-third of traffic) hits 92.82% delayed (126.68 min avg) vs Summer 48.56% (65.11 min), with Flooding / Waterlogging causing 19.37% of delays. What to do: R1: Launch pre-Monsoon drainage and congestion checks before June. How sure: High (500,798 Monsoon runs).
-- **Finding 3: Single-track diesel routes lag doubled electric by 22.38 points.** What we found: Single-track non-electrified diesel routes (79,220 runs) run 87.34% delayed vs 64.96% on doubled electric (799,209 runs). What to do: R2: Prioritize track-doubling and electrification upgrades. How sure: High on volume; observational association across corridors.
+- **Finding 3: Single-track diesel routes lag doubled electric by 22.38 points.** What we found: Single-track non-electrified diesel routes (79,220 runs) run 87.34% delayed vs 64.96% on doubled electric (799,209 runs). What to do: R2: Prioritise track-doubling and electrification upgrades. How sure: High on volume; observational association across corridors.
 - **Finding 4: Track Congestion and Late Incoming Rake drive 37.45% of delays.** What we found: `primary_delay_cause` has one recorded cause per delayed run: Track Congestion (241,693, 22.41%, 134.70 min avg) and Late Incoming Rake (162,183, 15.04%, 144.95 min avg) are mutually exclusive. What to do: R3: Target dispatch congestion and rake turnaround hotspots. How sure: High (403,876 delayed runs).
 - **Finding 5: Time-of-day is flat, and Wilson bounds fix 100%-tie rankings.** What we found: Hourly delay spans only 70.88% to 74.65%, whereas Train 11821 (`ER`, 42 runs, 91.62% Wilson lower bound) breaks a 20-train 100% small-sample tie. What to do: R4: Skip hourly rescheduling; R5: Inspect trains in Wilson order. How sure: High on time-of-day; Medium on Train 11821 (42 runs).
 - **More findings:** Short (<300km) trips run 79.44% delayed vs 65.46% (>1200km); strongest linear correlations with `delay_minutes` are `season_severity_score` (+0.379), `route_historical_ontime_pct` (-0.374), and `zone_congestion_index` (+0.227).
@@ -80,9 +80,9 @@ flowchart LR
 *First sign* means 4 weeks of corridor tracking; *confirmed* means 1 full season compared against the same season in prior years. **Estimates overlap across journeys and must not be added together.** Full cards live in [`docs/08_recommendation_impact_plan.md`](docs/08_recommendation_impact_plan.md).
 
 - **R1: Pre-Monsoon readiness in Top-5 zones (`ER`, `NR`, `NCR`, `ECR`, `NER`).** What to do: Zone & Operations Managers pre-position drainage/congestion buffers before June. Why: 399,991 delayed of 469,060 runs (85.28% vs exact 71.8886% network avg). If we follow it, we expect (estimate): 15,698 / 31,395 / 47,093 delayed journeys avoided (approx. 2.1M / 4.2M / 6.3M delay-min; Monsoon-specific estimate pending `ir_train.csv`). First change after: 4 weeks. Sure after: 1 full season vs prior year. How we will check: Pilot corridor delay rate vs adjacent control divisions.
-- **R2: Prioritize track-doubling & electrification on single-track diesel.** What to do: Capital Planning targets single-track diesel segments. Why: 79,220 runs at 87.34% vs 64.96% doubled electric (22.38-pt gap). If we follow it, we expect (estimate): 4,432 / 8,865 / 13,297 delayed journeys avoided (`79,220 x 22.38% x 25/50/75%`; delay-min pending `ir_train.csv`). First change after: 4 weeks post-commissioning. Sure after: 1 full season. How we will check: Before/after seasonal comparison vs peer diesel corridors.
+- **R2: Prioritise track-doubling & electrification on single-track diesel.** What to do: Capital Planning targets single-track diesel segments. Why: 79,220 runs at 87.34% vs 64.96% doubled electric (22.38-pt gap). If we follow it, we expect (estimate): 4,432 / 8,865 / 13,297 delayed journeys avoided (`79,220 x 22.38% x 25/50/75%`; delay-min pending `ir_train.csv`). First change after: 4 weeks post-commissioning. Sure after: 1 full season. How we will check: Before/after seasonal comparison vs peer diesel corridors.
 - **R3: Target Track Congestion (22.4%) & Late Incoming Rake (15.0%) hotspots.** What to do: Scheduling & Rake Ops add spare turnaround rakes and slot discipline. Why: 403,876 delayed runs (37.45% of all delays). If we follow it, we expect (estimate): 40,388 / 80,775 / 121,163 delayed journeys avoided (5.6M / 11.2M / 16.8M delay-min at 10/20/30%). First change after: 4 weeks. Sure after: 12 weeks or 1 full season. How we will check: Congestion + Late Rake share vs baseline (56.1M min).
-- **Enablers and later steps:** R4 deprioritize hourly departure tweaks; R5 inspect trains in Wilson lower-bound order starting with Train 11821 (`ER`).
+- **Enablers and later steps:** R4 deprioritise hourly departure tweaks; R5 inspect trains in Wilson lower-bound order starting with Train 11821 (`ER`).
 
 ```mermaid
 timeline
@@ -110,12 +110,12 @@ This repo keeps **two** statistical methods: **95% Wilson lower bound** (Finding
 
 ![Power BI Executive Overview dashboard showing 71.89 percent delay rate, 97.73 min average delay, 1.50M journeys, zone slicer, five bar charts, and correlation table](Images/dashboard_page1.png)
 
-**Figure 1. Power BI Executive Overview (Page 1).** Displays 71.89% delay rate, 97.73 min avg delay, 41.19% severe share, 1.50M journeys, Zones slicer, five charts, and correlations. Supports R1–R3. *(Header has minor typo `"IINDIAN"` to fix on rebuild.)*
+**Figure 1. Power BI Executive Overview (Page 1).** Displays 71.89% delay rate, 97.73 min avg delay, 41.19% severe share, 1.50M journeys, Zones slicer, five charts, and correlations. Supports R1–R3. *(Header has a doubled-letter typo to fix on rebuild.)*
 
 ## 11. Limitations, Assumptions, and What I Would Do Next
 
 - **Limitations & key assumptions:** Synthetic 71.89% delay rate; `ir_train.csv` (337 MB) absent so `Zone x Season` Monsoon heatmap and `SQL/01`–`10` are unexecuted; no money/passenger fields (`delay_minutes` is cost proxy); R1 delay-minutes are approximate (`avg_delay / delay_rate`).
-- **What I would do next:** (1) Supply `ir_train.csv` to populate `Zone x Season`; (2) build Pages 1–7 in Power BI Desktop and fix `"IINDIAN"`; (3) run the 30/60/90-day pre-Monsoon pilot.
+- **What I would do next:** (1) Supply `ir_train.csv` to populate `Zone x Season`; (2) build Pages 1–7 in Power BI Desktop and fix the Page 1 header typo; (3) run the 30/60/90-day pre-Monsoon pilot.
 
 ## 12. Repo Map, How to Reproduce, and Glossary
 

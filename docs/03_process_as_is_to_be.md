@@ -1,6 +1,6 @@
 # 03. Process Flow: As-Is vs To-Be
 
-## As-Is (Raw Journey Logging Without Prioritization)
+## As-Is (Raw Journey Logging Without Prioritisation)
 
 ```mermaid
 flowchart LR
@@ -12,7 +12,7 @@ flowchart LR
     E --> G["Monsoon (92.8%) & congestion hotspots under-resourced"]
 ```
 
-## To-Be (Prioritized Operations Analytics & WBR Loop)
+## To-Be (Prioritised Operations Analytics & WBR Loop)
 
 ```mermaid
 flowchart LR
@@ -21,7 +21,7 @@ flowchart LR
     C --> D["Zone x Season Priority + Wilson Train Ranking"]
     D --> E["Pre-Monsoon zone prep (ER/NR/NCR/ECR/NER)"]
     D --> F["Rake turnaround & congestion controls (R3)"]
-    D --> G["Capital prioritization: double-track + electrification (R2)"]
+    D --> G["Capital prioritisation: double-track + electrification (R2)"]
     E --> H["Weekly Business Review (WBR): 4-wk signal -> 1-season confirm"]
     F --> H
     G --> H
@@ -29,8 +29,8 @@ flowchart LR
 
 | As-Is Pain Point | To-Be Improvement | Recommendation |
 |---|---|---|
-| No zone/season prioritization | Top-5 zone focus + Zone × Season Monsoon Readiness Heatmap | `R1` |
+| No zone/season prioritisation | Top-5 zone focus + Zone × Season Monsoon Readiness Heatmap | `R1` |
 | Capital upgrades unranked by bottleneck | Weight single-track non-electrified Diesel routes (`87.34%` vs `64.96%`) | `R2` |
 | Track congestion (`22.4%`) & late rakes (`15.0%`) unmonitored | Dedicated congestion & rake turnaround WBR metrics | `R3` |
-| Time-of-day buffer tweaks | Deprioritize hourly rescheduling (`70.9%–74.7%` flat) | `R4` |
+| Time-of-day buffer tweaks | Deprioritise hourly rescheduling (`70.9%–74.7%` flat) | `R4` |
 | Raw 100%-rate small-sample tie bug | Wilson 95% lower-bound ranking (`Train 11821` #1) | `R5` |
