@@ -1,7 +1,7 @@
 # Changes Log — Business Analyst Upgrade (`Railway-Operations-Analytics`)
 
 ## 1. GitHub About & Topics (Paste in Repo Settings)
-- **About:** `On-Time Network: reliability, delay root-cause, and Wilson confidence ranking analytics across 1.5M simulated rail journeys using Python, DuckDB SQL, Excel, and Power BI.`
+- **About:** `On-Time Network: reliability, delay root-cause and Wilson confidence ranking analytics on 1.5M simulated rail journeys using Python, DuckDB SQL and Excel; Power BI page specs included.`
 - **Topics:** `business-analytics`, `operations-analytics`, `duckdb`, `sql-pipeline`, `excel-dashboard`
 - **Kaggle source link placeholder:** *(No Kaggle dataset URL was in the original repo; paste the exact Kaggle URL here if you want to link it publicly: `https://www.kaggle.com/datasets/<placeholder>`)*
 
