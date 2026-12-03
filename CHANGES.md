@@ -54,3 +54,15 @@
 1. **Supply `ir_train.csv` (`337 MB`)** into `Data/` and run `python Python/02_export_zone_season_when_csv_ready.py` (plus `SQL/01`–`10` in DuckDB) to populate `Zone_Season_Heatmap` and Monsoon-specific Top-5 estimates.
 2. **Build & Export Power BI Pages:** Follow [`PowerBI/BUILD_CHECKLIST.md`](PowerBI/BUILD_CHECKLIST.md) to build Pages 1–7 (including `Monsoon Readiness Heatmap`, `Recommendations & Impact`, and `WBR View`) and export `Images/dashboard_page2.png`–`dashboard_page7.png`.
 3. **(Optional) Re-export PDF/DOCX Report** with the new project title `"On-Time Network: Reliability and Delay Root-Cause Analytics on 1.5M Simulated Rail Journeys"`.
+
+---
+
+## 7. Clarity & Interview-Readiness Upgrade
+- Rewrote `README.md` (`124` lines) with a `148`-word 60-Second Project Pitch, 5-level Problem-to-Result Tree, `Why These Tools`, plain-English Findings, 3 Recommendation cards + Timeline, Glossary, and 4-group Excel sheet map.
+- Documented **95% Wilson lower bound** and **Pearson correlation** as 1-page Method Cards in `docs/statistical_appendix.md` and added `"Concepts in Plain Words"` to `docs/interview_kit.md`.
+- Added `Start_Here` sheet and 4-group tab colours to `Excel/Railway_Delay_Workbook.xlsx` via Excel COM (`21` sheets, `0` formula errors, `12/12 PASS`).
+- **Manual PDF/DOCX note:** `Documentation/IR_Project_Report.*` were left untouched and need manual re-export if updated to the new title.
+
+## Manual: re-export
+- `Images/dashboard_page1.png`: Fix the title text box on Page 1 in Power BI Desktop (`INDIAN`, not `IINDIAN`) and re-export `Images/dashboard_page1.png` (also widen chart labels so `Flooding / Waterlogg...`, `Passenger Tr...`, `Superfast Ex...`, and `Average of delay_ra...` are not truncated).
+- `Documentation/IR_Project_Report.*` (DOCX/PDF): Re-export with the updated project title `"On-Time Network: Reliability and Delay Root-Cause Analytics on 1.5M Simulated Rail Journeys"`.
