@@ -21,13 +21,17 @@
 | **Estimated result** | 15,698 / 31,395 / 47,093 delayed journeys avoided (approx. 2.1M–6.3M delay-min, estimate; Monsoon split pending CSV) |
 | **Time until we see it** | First sign in 4 weeks on pilot corridors; confirmed in 1 full season vs prior year |
 
+![Power BI Executive Overview dashboard showing 71.89 percent delay rate, 97.73 min average delay, 1.50M journeys, zone slicer, five bar charts, and correlation table](Images/dashboard_page1.png)
+
+**Figure 1. Power BI Executive Overview (Page 1).** Displays 71.89% delay rate, 97.73 min avg delay, 41.19% severe share, 1.50M journeys, Zones slicer, five charts, and correlations. Supports R1–R3. *(Header has a doubled-letter typo to fix on rebuild.)*
+
 ## 3. Business Problem and Stakeholders
 
 Without segmented lane reliability metrics, maintenance crews and turnaround buffers get spread evenly across reliable and bottleneck corridors alike.
 
 | Stakeholder | Decision Needed | Primary Deliverable |
 |---|---|---|
-| Senior Management | Capital allocation across zones and track upgrades | `00_executive_narrative.md`, `11_metric_catalogue_and_roadmap.md` |
+| Senior Management | Capital allocation across zones and track upgrades | [`00_executive_narrative.md`](docs/00_executive_narrative.md), `11_metric_catalogue_and_roadmap.md` |
 | Operations Manager | Which lanes and causes drive most delayed volume | `Lane_Scorecard`, `Zone_Season_Heatmap`, `Exceptions` |
 | Zone Managers (ER–NER) | Pre-Monsoon readiness and Wilson-ranked train audits | `zone_analysis.csv`, `top_worst_trains.csv`, `pilot_data_plan.md` |
 | Analytics & Control Room | Weekly Business Review & `ir_train.csv` ingestion | `WBR_View`, `SQL/01`–`10`, `02_export_zone_season_when_csv_ready.py` |
@@ -52,12 +56,7 @@ flowchart LR
 
 *How to read this diagram: Follow left-to-right from the overall delay problem through its causes, verified evidence, actions, and estimated Base results. Estimates are projections from this simulated dataset and stated assumptions, not real results.*
 
-## 5. Data and Cleaning
-
-- **Source & size:** 1,500,000 simulated journeys (45 columns, Jan 2018–Dec 2024), zero nulls and zero duplicates verified in Python. Aggregated tables in `Data/` come directly from saved notebook outputs while `ir_train.csv` (337 MB) is absent.
-- **Key fields & network model:** **Lane** = `zone` (16 zones) or `zone x train_type`; **Promise** = `is_delayed` = 0 (0–14 min) vs `is_delayed` = 1 (>=37 min in data); **Promise Reliability %** = 100% - Delay Rate % (28.11% baseline); `delay_minutes` acts as the **cost-to-serve proxy** (no money or passenger counts exist); `primary_delay_cause` records one cause per delayed run; `late_incoming_rake` is a separate 0/1 flag; `wilson_lower_bound_pct` ranks trains safely.
-
-## 6. Why These Tools
+## 5. Why These Tools
 
 | Tool | What I Used It For | Why This Tool (with Data Size) | What It Cannot Do Here |
 |---|---|---|---|
@@ -65,41 +64,39 @@ flowchart LR
 | **Excel** | `Railway_Delay_Workbook.xlsx` (21 sheets, what-if, Weekly Business Review) | Holds aggregated tables for operations managers with live formulas | Cannot hold raw 1.5M-row `ir_train.csv` |
 | **Power BI** | Page 1 screenshot (`Images/dashboard_page1.png`) + 7-page specs | Visualises zone, season, cause, and infrastructure cuts interactively | Full `.pbix` file not built/committed yet |
 
-## 7. Key Findings
+## 6. Key Findings
 
 **Finding 1: Five zones concentrate 37.1% of all network delays.**
-- What we found: Eastern (ER, 89.32%), Northern (NR, 87.56%), North Central (NCR, 84.95%), East Central (ECR, 84.77%), and North Eastern (NER, 79.84%) combine for 399,991 delays out of 469,060 runs (85.28% vs South Western, SWR, 50.22%).
+- What we found: Eastern (ER, 89.32%), Northern (NR, 87.56%), North Central (NCR, 84.95%), East Central (ECR, 84.77%), and North Eastern (NER, 79.84%) combine for 399,991 delays out of 469,060 runs (**85.28%** vs South Western, SWR, 50.22%).
 - Why it matters: Fixing five zones reaches over a third of network delays.
 - What to do: R1: Pre-Monsoon readiness in the Top-5 zones.
 - How sure: High (~93,000+ runs per zone).
 
 **Finding 2: Monsoon drives the sharpest seasonal spike.**
-- What we found: Monsoon (500,798 runs, one-third of traffic) hits 92.82% delayed (126.68 min avg) vs Summer 48.56% (65.11 min), with Flooding / Waterlogging causing 19.37% of delays.
+- What we found: Monsoon (500,798 runs, one-third of traffic) hits **92.82%** delayed (126.68 min avg) vs Summer 48.56% (65.11 min), with Flooding / Waterlogging causing 19.37% of delays.
 - Why it matters: Weather peaks overwhelm schedules if drainage and congestion buffers wait until June.
 - What to do: R1: Launch pre-Monsoon drainage and congestion checks before June.
 - How sure: High (500,798 Monsoon runs).
 
 **Finding 3: Single-track diesel routes lag doubled electric by 22.38 points.**
-- What we found: Single-track non-electrified diesel routes (79,220 runs) run 87.34% delayed vs 64.96% on doubled electric (799,209 runs).
+- What we found: Single-track non-electrified diesel routes (79,220 runs) run **87.34%** delayed vs 64.96% on doubled electric (799,209 runs).
 - Why it matters: Infrastructure upgrades offer the widest physical-corridor reliability gap.
 - What to do: R2: Prioritise track-doubling and electrification upgrades.
 - How sure: High on volume; observational association across corridors.
 
 **Finding 4: Track Congestion and Late Incoming Rake drive 37.45% of delays.**
-- What we found: `primary_delay_cause` has one recorded cause per delayed run: Track Congestion (241,693, 22.41%, 134.70 min avg) and Late Incoming Rake (162,183, 15.04%, 144.95 min avg) are mutually exclusive.
+- What we found: `primary_delay_cause` has one recorded cause per delayed run: Track Congestion (241,693, 22.41%, 134.70 min avg) and Late Incoming Rake (162,183, 15.04%, 144.95 min avg) combine for **37.45%** of delays.
 - Why it matters: Over a third of delays link to dispatch coordination and turnaround rather than weather.
 - What to do: R3: Target dispatch congestion and rake turnaround hotspots.
 - How sure: High (403,876 delayed runs).
 
 **Finding 5: Time-of-day is flat, and Wilson bounds fix 100%-tie rankings.**
-- What we found: Hourly delay spans only 70.88% to 74.65%, whereas Train 11821 (ER, 42 runs, 91.62% Wilson lower bound) breaks a 20-train 100% small-sample tie.
+- What we found: Hourly delay spans only 70.88% to 74.65%, whereas Train 11821 (ER, 42 runs, **91.62%** Wilson lower bound) breaks a 20-train 100% small-sample tie.
 - Why it matters: Re-timing departure hours wastes effort, while raw rankings chase small samples.
 - What to do: R4: Skip hourly rescheduling; R5: Inspect trains in Wilson order.
 - How sure: High on time-of-day; Medium on Train 11821 (42 runs).
 
-*More findings:* Short (<300km) trips run 79.44% delayed vs 65.46% (>1200km); strongest linear correlations with `delay_minutes` are `season_severity_score` (+0.379), `route_historical_ontime_pct` (-0.374), and `zone_congestion_index` (+0.227).
-
-## 8. Recommendations and What Happens If We Follow Them
+## 7. Recommendations and What Happens If We Follow Them
 
 *First sign* means 4 weeks of corridor tracking; *confirmed* means 1 full season compared against the same season in prior years. **Estimates overlap across journeys and must not be added together.** Full cards live in [`docs/08_recommendation_impact_plan.md`](docs/08_recommendation_impact_plan.md).
 
@@ -135,32 +132,42 @@ timeline
     Full Season : Confirmed vs prior-year Monsoon (R1) or post-upgrade (R2)
 ```
 
-## 9. Statistics Used
+## 8. Statistics, Dashboards, and Next Steps
 
-This repo keeps two statistical methods: **95% Wilson lower bound** (Finding 5, R5) and **Pearson correlation** (More findings; worked examples in [`docs/statistical_appendix.md`](docs/statistical_appendix.md)).
+- **Statistics used:** This repo keeps two statistical methods: **a cautious score (the 95% Wilson lower bound)** (Finding 5, R5) and **how closely two things move together (Pearson correlation)** (More findings; worked examples in [`docs/statistical_appendix.md`](docs/statistical_appendix.md)).
+- **Built dashboards:** Power BI (Page 1 screenshot `Images/dashboard_page1.png` built; Pages 2–7 planned in [`PowerBI/PAGE_SPEC.md`](PowerBI/PAGE_SPEC.md), no `.pbix` committed); Excel (`Excel/Railway_Delay_Workbook.xlsx`: 21 sheets including `Start_Here`, 4 charts, 12/12 Checks PASS, Zone × Season grid pending `ir_train.csv`). Open `Start_Here` first, then adjust `Impact_Calculator` (`B5` scenario dropdown).
+- **Limitations & next steps:** Synthetic 71.89% delay rate; `ir_train.csv` (337 MB) absent so Zone × Season Monsoon heatmap and `SQL/01`–`10` are unexecuted; no money/passenger fields (`delay_minutes` is cost proxy); R1 delay-minutes are approximate (avg delay / delay rate). Next: (1) supply `ir_train.csv` to populate Zone × Season; (2) build Pages 1–7 in Power BI Desktop and fix the Page 1 header typo; (3) run the 30/60/90-day pre-Monsoon pilot.
 
-## 10. Dashboards and Images
+<details>
+<summary>More details: Data and cleaning, more findings, Excel workbook guide, repo map, how to reproduce, and glossary</summary>
 
-- **Built status:** Power BI (Page 1 screenshot `Images/dashboard_page1.png` built; Pages 2–7 planned in [`PowerBI/PAGE_SPEC.md`](PowerBI/PAGE_SPEC.md), no `.pbix` committed); Excel (`Excel/Railway_Delay_Workbook.xlsx`: 21 sheets including `Start_Here`, 4 charts, 12/12 Checks PASS, Zone × Season grid pending `ir_train.csv`). Open `Start_Here` first, then adjust `Impact_Calculator` (`B5` scenario dropdown).
+### Data and Cleaning
+- **Source & size:** 1,500,000 simulated journeys (45 columns, Jan 2018–Dec 2024), zero nulls and zero duplicates verified in Python. Aggregated tables in `Data/` come directly from saved notebook outputs while `ir_train.csv` (337 MB) is absent.
+- **Key fields & network model:** **Lane** = `zone` (16 zones) or `zone x train_type`; **Promise** = `is_delayed` = 0 (0–14 min) vs `is_delayed` = 1 (>=37 min in data); **Promise Reliability %** = 100% - Delay Rate % (28.11% baseline); `delay_minutes` acts as the **cost-to-serve proxy** (no money or passenger counts exist); `primary_delay_cause` records one cause per delayed run; `late_incoming_rake` is a separate 0/1 flag; `wilson_lower_bound_pct` ranks trains safely.
 
-| Group | Sheets in `Excel/Railway_Delay_Workbook.xlsx` |
+### More Findings
+- Short (<300km) trips run 79.44% delayed vs 65.46% (>1200km); strongest linear correlations with `delay_minutes` are `season_severity_score` (+0.379), `route_historical_ontime_pct` (-0.374), and `zone_congestion_index` (+0.227).
+
+### Excel Workbook Guide (`Excel/Railway_Delay_Workbook.xlsx`)
+| Group | Sheets |
 |---|---|
 | **Read first** | `Start_Here`, `README_Guide`, `Executive_Dashboard`, `Insights` |
 | **Analysis** | `Analysis`, `Zone_Season_Heatmap` (pending `ir_train.csv`) |
 | **Decision tools** | `Impact_Calculator`, `Lane_Scorecard`, `WBR_View`, `Exceptions`, `Pilot_Scorecard` |
 | **Data and checks** | `Checks` (12/12 PASS), `Data_Notes`, `Data_KPIs`, `Data_Zones`, `Data_Seasons`, `Data_Trains`, `Data_Causes`, `Data_Infra`, `Data_Distance`, `Data_Top_Trains` |
 
-![Power BI Executive Overview dashboard showing 71.89 percent delay rate, 97.73 min average delay, 1.50M journeys, zone slicer, five bar charts, and correlation table](Images/dashboard_page1.png)
-
-**Figure 1. Power BI Executive Overview (Page 1).** Displays 71.89% delay rate, 97.73 min avg delay, 41.19% severe share, 1.50M journeys, Zones slicer, five charts, and correlations. Supports R1–R3. *(Header has a doubled-letter typo to fix on rebuild.)*
-
-## 11. Limitations, Assumptions, and What I Would Do Next
-
-- **Limitations & key assumptions:** Synthetic 71.89% delay rate; `ir_train.csv` (337 MB) absent so Zone × Season Monsoon heatmap and `SQL/01`–`10` are unexecuted; no money/passenger fields (`delay_minutes` is cost proxy); R1 delay-minutes are approximate (avg delay / delay rate).
-- **What I would do next:** (1) Supply `ir_train.csv` to populate Zone × Season; (2) build Pages 1–7 in Power BI Desktop and fix the Page 1 header typo; (3) run the 30/60/90-day pre-Monsoon pilot.
-
-## 12. Repo Map, How to Reproduce, and Glossary
-
+### Repo Map and How to Reproduce
 - **Structure:** `Data/` (10 notebook CSVs, `recommendations_impact_summary.csv`, `wbr_metrics_baseline.csv`) | `SQL/` (`railway_delay_analysis.sql`, `01`–`10` pending CSV, `README.md`) | `Python/` (`Indian_Railway_Delay_Analysis.ipynb`, `01`–`04`, `verify_numbers.py`) | `Excel/` (`Railway_Delay_Workbook.xlsx`) | `PowerBI/` (specs only) | `Documentation/` (DOCX/PDF reports) | `docs/` (`00`–`11`, `dive_deep_log.md`, `pilot_data_plan.md`, `statistical_appendix.md`, `interview_kit.md`) | `Images/` (`dashboard_page1.png`).
-- **Reproduce:** `python Python/01_extract_notebook_tables.py` -> `python Python/03_build_railway_impact_data.py` -> `python Python/verify_numbers.py` (21/21 PASS, 2 SKIP).
-- **Glossary:** **Lane** (zone or corridor); **Promise Reliability %** (100% - Delay Rate %); **Cost-to-serve proxy** (`delay_minutes`); **Wilson lower bound** (conservative floor penalising small samples); **CAPEX** (Capital Expenditure); **PSR** (Permanent Speed Restriction); **SQL / CSV** (Structured Query Language / Comma-Separated Values); **ER / NR / NCR / ECR / NER / SWR** (Eastern, Northern, North Central, East Central, North Eastern, South Western Railway).
+- **Reproduce:** `pip install -r requirements.txt` -> `python Python/01_extract_notebook_tables.py` -> `python Python/03_build_railway_impact_data.py` -> `python Python/verify_numbers.py` (21/21 PASS, 2 SKIP).
+
+### Glossary
+- **Lane:** Zone or corridor.
+- **Promise Reliability %:** 100% - Delay Rate %.
+- **Cost-to-serve proxy:** `delay_minutes`.
+- **Wilson lower bound:** Cautious score penalising small journey counts.
+- **CAPEX:** Capital Expenditure.
+- **PSR:** Permanent Speed Restriction.
+- **SQL / CSV:** Structured Query Language / Comma-Separated Values.
+- **ER / NR / NCR / ECR / NER / SWR:** Eastern, Northern, North Central, East Central, North Eastern, South Western Railway.
+
+</details>
