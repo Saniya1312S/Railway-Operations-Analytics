@@ -59,9 +59,15 @@
 
 ## 7. Clarity & Interview-Readiness Upgrade
 - Rewrote `README.md` (`124` lines) with a `148`-word 60-Second Project Pitch, 5-level Problem-to-Result Tree, `Why These Tools`, plain-English Findings, 3 Recommendation cards + Timeline, Glossary, and 4-group Excel sheet map.
-- Documented **95% Wilson lower bound** and **Pearson correlation** as 1-page Method Cards in `docs/statistical_appendix.md` and added `"Concepts in Plain Words"` to `docs/interview_kit.md`.
+- Documented **a cautious score (the 95% Wilson lower bound)** and **how closely two things move together (Pearson correlation)** as 1-page Method Cards in `docs/statistical_appendix.md`.
 - Added `Start_Here` sheet and 4-group tab colours to `Excel/Railway_Delay_Workbook.xlsx` via Excel COM (`21` sheets, `0` formula errors, `12/12 PASS`).
 - **Manual PDF/DOCX note:** `Documentation/IR_Project_Report.*` were left untouched and need manual re-export if updated to the new title.
+
+## 8. Final Polish
+- Added `requirements.txt` listing only the packages imported by the runnable Python scripts (`pandas>=2.0`, `openpyxl>=3.1`, plus optional commented notebook packages).
+- Rewrote `README.md` (`140` visible lines) with `<details>` collapsible reference blocks, moved `Images/dashboard_page1.png` as the hero image right after `At a Glance`, bolded one main number per finding, and removed backticks from plain numbers/abbreviations.
+- Upgraded `docs/statistical_appendix.md` naming and `docs/interview_kit.md` to the full 12-section kit.
+- Cleaned wording in `docs/08_recommendation_impact_plan.md` line 19 to `"Avoids wasted schedule changes; redirects effort to R1 & R3"`.
 
 ## Manual: re-export
 - `Images/dashboard_page1.png`: Fix the title text box on Page 1 in Power BI Desktop (`INDIAN`, not `IINDIAN`) and re-export `Images/dashboard_page1.png` (also widen chart labels so `Flooding / Waterlogg...`, `Passenger Tr...`, `Superfast Ex...`, and `Average of delay_ra...` are not truncated).
