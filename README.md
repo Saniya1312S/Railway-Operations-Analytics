@@ -8,7 +8,7 @@
 
 ## 1. 60-Second Project Pitch
 
-> Across one and a half million simulated rail journeys, 71.89% are delayed, yet raw logs give operations teams no lane-level reliability scorecard. I analysed the full dataset using Python, DuckDB structured queries, and an aggregated Excel workbook. Two findings drive the plan. First, five high-delay zones and the Monsoon season concentrate a massive share of delays, while Track Congestion and Late Incoming Rake together drive over a third of all delays. Second, raw delay ranking tied twenty small-sample trains at one hundred percent, so I applied a conservative Wilson lower bound to put the highest-confidence problem train first for audit. Closing half the top five zone gap avoids an estimated 31,395 delayed journeys, testable in a four-week corridor pilot and confirmed over one full season, with seasonal zone detail awaiting the raw data file.
+> Across one and a half million simulated rail journeys, 71.89% are delayed, yet raw logs give operations teams no lane-level reliability scorecard. I analysed the full dataset using Python, DuckDB structured queries, and an aggregated Excel workbook. Two findings drive the plan. First, five high-delay zones and the Monsoon season concentrate a massive share of delays, while Track Congestion and Late Incoming Rake together drive over a third of all delays. Second, raw delay ranking tied twenty small-sample trains at one hundred percent, so I applied a cautious ranking to put the highest-confidence problem train first for audit. Closing half the top five zone gap avoids an estimated 31,395 delayed journeys, testable in a four-week corridor pilot and confirmed over one full season, with seasonal zone detail awaiting the raw data file.
 
 ## 2. At a Glance
 
@@ -33,7 +33,7 @@ Without segmented lane reliability metrics, maintenance crews and turnaround buf
 |---|---|---|
 | Senior Management | Capital allocation across zones and track upgrades | [`00_executive_narrative.md`](docs/00_executive_narrative.md), `11_metric_catalogue_and_roadmap.md` |
 | Operations Manager | Which lanes and causes drive most delayed volume | `Lane_Scorecard`, `Zone_Season_Heatmap`, `Exceptions` |
-| Zone Managers (ER–NER) | Pre-Monsoon readiness and Wilson-ranked train audits | `zone_analysis.csv`, `top_worst_trains.csv`, `pilot_data_plan.md` |
+| Zone Managers (ER–NER) | Pre-Monsoon readiness and cautious-ranking train audits | `zone_analysis.csv`, `top_worst_trains.csv`, `pilot_data_plan.md` |
 | Analytics & Control Room | Weekly Business Review & `ir_train.csv` ingestion | `WBR_View`, `SQL/01`–`10`, `02_export_zone_season_when_csv_ready.py` |
 
 ## 4. Problem-to-Result Tree
@@ -48,7 +48,7 @@ flowchart LR
     C3 --> E3["Evidence: 241,693 Congestion + 162,183 Late Rake = 37.45%"]
     E1 --> A1["Action R1: Pre-Monsoon readiness in Top-5 zones"]
     E2 --> A2["Action R2: Prioritise track-doubling & electrification"]
-    E3 --> A3["Action R3/R5: Turnaround buffers + Wilson train audits"]
+    E3 --> A3["Action R3/R5: Turnaround buffers + cautious train audits"]
     A1 --> R1["Expected Result (est.): 31,395 delays avoided (50% gap), 4w / 1 season"]
     A2 --> R2["Expected Result (est.): 8,865 delays avoided (50% gap), 4w / 1 season"]
     A3 --> R3["Expected Result (est.): 80,775 delays avoided (20% cut), 4w / 12w"]
@@ -60,7 +60,7 @@ flowchart LR
 
 | Tool | What I Used It For | Why This Tool (with Data Size) | What It Cannot Do Here |
 |---|---|---|---|
-| **Python & DuckDB** | Full 1.5M-row audit, 8 SQL queries, Wilson ranking | 1.5M rows (337 MB) exceed Excel's 1,048,576-row limit | `SQL/01`–`10` need `ir_train.csv` to re-run |
+| **Python & DuckDB** | Full 1.5M-row audit, 8 SQL queries, cautious ranking | 1.5M rows (337 MB) exceed Excel's 1,048,576-row limit | `SQL/01`–`10` need `ir_train.csv` to re-run |
 | **Excel** | `Railway_Delay_Workbook.xlsx` (21 sheets, what-if, Weekly Business Review) | Holds aggregated tables for operations managers with live formulas | Cannot hold raw 1.5M-row `ir_train.csv` |
 | **Power BI** | Page 1 screenshot (`Images/dashboard_page1.png`) + 7-page specs | Visualises zone, season, cause, and infrastructure cuts interactively | Full `.pbix` file not built/committed yet |
 
@@ -90,10 +90,10 @@ flowchart LR
 - What to do: R3: Target dispatch congestion and rake turnaround hotspots.
 - How sure: High (403,876 delayed runs).
 
-**Finding 5: Time-of-day is flat, and Wilson bounds fix 100%-tie rankings.**
-- What we found: Hourly delay spans only 70.88% to 74.65%, whereas Train 11821 (ER, 42 runs, **91.62%** Wilson lower bound) breaks a 20-train 100% small-sample tie.
+**Finding 5: Time-of-day is flat, and a cautious ranking fixes 100%-tie rankings.**
+- What we found: Hourly delay spans only 70.88% to 74.65%, whereas Train 11821 (ER, 42 runs, **91.62%** cautious score, the 95% Wilson lower bound) breaks a 20-train 100% small-sample tie.
 - Why it matters: Re-timing departure hours wastes effort, while raw rankings chase small samples.
-- What to do: R4: Skip hourly rescheduling; R5: Inspect trains in Wilson order.
+- What to do: R4: Skip hourly rescheduling; R5: Inspect trains using the cautious ranking.
 - How sure: High on time-of-day; Medium on Train 11821 (42 runs).
 
 ## 7. Recommendations and What Happens If We Follow Them
@@ -121,7 +121,7 @@ flowchart LR
 - First sign after: 4 weeks. We can be sure after: 12 weeks or 1 full season.
 - How we will check: Congestion + Late Rake share vs baseline (56.1M min).
 
-*Enablers and later steps:* R4 deprioritise hourly departure tweaks; R5 inspect trains in Wilson lower-bound order starting with Train 11821 (ER).
+*Enablers and later steps:* R4 deprioritise hourly departure tweaks; R5 inspect trains in cautious-ranking order starting with Train 11821 (ER).
 
 ```mermaid
 timeline
